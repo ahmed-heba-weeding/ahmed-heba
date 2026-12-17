@@ -140,23 +140,16 @@ section{position:relative}
 
 /* invitation — the card from the photograph, on its open envelope */
 .invitation{padding:6vh 0 10vh}
-.invitation .piece{padding-top:12%}
-.open-env{position:absolute;left:-6%;right:6%;top:0;height:62%;transform-origin:30% 80%;--r:-3deg}
-.open-env .body{position:absolute;inset:34% 0 0;background:var(--grain),linear-gradient(170deg,#8A925B,#757D47);border-radius:3px;box-shadow:0 20px 30px -18px rgba(50,40,20,.6)}
-.open-env .flapup{position:absolute;left:0;right:0;top:0;height:36%;background:#7D8550;clip-path:polygon(0 100%,50% 0,100% 100%);overflow:hidden}
-.open-env .flapup svg{position:absolute;inset:0;width:100%;height:100%;clip-path:polygon(4% 100%,50% 6%,96% 100%)}
-.open-env .mouth{position:absolute;left:3%;right:3%;top:34%;height:30%;overflow:hidden}
-.open-env .mouth svg{width:100%;height:100%;display:block}
 .invitation .card{--r:-.6deg;aspect-ratio:600/980}
-.invitation .copy{padding:17cqw 16cqw 0}
+.invitation .copy{padding:18cqw 15.5cqw 0}
 .bismillah{font-family:var(--quran);font-size:5.4cqw;color:var(--wine);line-height:1.6;direction:rtl}
-.ayah{font-family:var(--quran);font-size:3.35cqw;line-height:2;color:var(--ink);direction:rtl;margin-top:.6cqw}
+.ayah{font-family:var(--quran);font-size:3.2cqw;line-height:2;color:var(--ink);direction:rtl;margin-top:.6cqw}
 .ayah .br{color:var(--wine)}
 .invitation .caps{margin-top:.4cqw}
 .couple{display:flex;align-items:baseline;justify-content:center;gap:2.4cqw;margin-top:2cqw}
 .couple .big{font-size:10.5cqw}
-.couple .script{font-size:7.5cqw;transform:translateY(-.6cqw)}
-.kids{position:absolute;left:50%;bottom:6%;width:40cqw;aspect-ratio:.86;transform:translateX(-50%);z-index:3;
+.couple .script{font-size:10cqw;transform:translateY(-.6cqw)}
+.kids{position:absolute;left:50%;bottom:6%;width:43cqw;aspect-ratio:.86;transform:translateX(-50%);z-index:3;
   border-radius:50% 50% 0 0/36% 36% 0 0;overflow:hidden;box-shadow:0 0 0 1.2cqw var(--paper),0 0 0 1.45cqw rgba(138,31,75,.55)}
 .kids img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:sepia(.12) saturate(1.04) contrast(1.02)}
 .silk{position:absolute;right:-10%;bottom:-4%;width:62%;z-index:-1;pointer-events:none;transform:rotate(-8deg)}
@@ -239,9 +232,9 @@ footer{padding:4vh 20px 9vh;text-align:center}
     <!-- watercolour: wobbly pigment edges and granulation -->
     <filter id="wc" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="t"/>
-      <feDisplacementMap in="SourceGraphic" in2="t" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
       <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="2" result="g"/>
-      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.55 1.12" result="ga"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.22 1.06" result="ga"/>
       <feComposite in="d" in2="ga" operator="in"/>
     </filter>
 
@@ -309,15 +302,14 @@ footer{padding:4vh 20px 9vh;text-align:center}
 
     <!-- satin bow; loops and knot only, the tails are drawn as ribbon -->
     <g id="bow">
-      <path d="M-4-2C-20-30-58-36-64-12C-68 4-44 12-6 4Z" fill="url(#gRib)" stroke="#A9506C" stroke-width="1.2"/>
-      <path d="M-8 0C-24-16-48-22-56-12C-44-16-26-12-8 0Z" fill="#B85F7B" opacity=".55"/>
-      <path d="M-60-14C-56-28-30-28-14-12" stroke="#F8D6DF" stroke-width="2.4" fill="none" opacity=".7" stroke-linecap="round"/>
-      <path d="M4-2C20-30 58-36 64-12C68 4 44 12 6 4Z" fill="url(#gRib)" stroke="#A9506C" stroke-width="1.2"/>
-      <path d="M8 0C24-16 48-22 56-12C44-16 26-12 8 0Z" fill="#B85F7B" opacity=".55"/>
-      <path d="M60-14C56-28 30-28 14-12" stroke="#F8D6DF" stroke-width="2.4" fill="none" opacity=".7" stroke-linecap="round"/>
-      <ellipse cx="0" cy="0" rx="9" ry="10.5" fill="#D07E98" stroke="#A9506C" stroke-width="1.2"/>
-      <path d="M-5-6C-2-9 3-9 5-6" stroke="#F8D6DF" stroke-width="1.6" fill="none" opacity=".8" stroke-linecap="round"/>
-      <path d="M-7 6C-3 9 3 9 7 6" stroke="#A9506C" stroke-width="1.2" fill="none" opacity=".7"/>
+      <path d="M0 0C-12-14-44-30-64-24C-80-18-74 0-56 3C-36 6-14 3 0 0Z" fill="url(#gRib)" stroke="#B0627C" stroke-width="1"/>
+      <path d="M0 0C-16-10-40-18-56-15C-44-8-24-3 0 0Z" fill="#B95E7B" opacity=".5"/>
+      <path d="M-62-22C-50-28-32-24-16-11" stroke="#FBE1E8" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>
+      <path d="M0 0C12-14 44-30 64-24C80-18 74 0 56 3C36 6 14 3 0 0Z" fill="url(#gRib)" stroke="#B0627C" stroke-width="1"/>
+      <path d="M0 0C16-10 40-18 56-15C44-8 24-3 0 0Z" fill="#B95E7B" opacity=".5"/>
+      <path d="M62-22C50-28 32-24 16-11" stroke="#FBE1E8" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>
+      <path d="M-8-8C-4-11 4-11 8-8C10-3 10 4 7 8C3 10-3 10-7 8C-10 4-10-3-8-8Z" fill="#D9879F" stroke="#B0627C" stroke-width="1"/>
+      <path d="M-6-7C-2-10 3-10 6-7" stroke="#FBE1E8" stroke-width="2" fill="none" opacity=".85" stroke-linecap="round"/>
     </g>
 
     <!-- wax seal with the couple's monogram -->
@@ -392,11 +384,6 @@ footer{padding:4vh 20px 9vh;text-align:center}
   <!-- the invitation -->
   <section class="invitation" id="invite">
     <div class="piece">
-      <div class="open-env reveal" aria-hidden="true">
-        <div class="flapup" data-lining></div>
-        <div class="body"></div>
-        <div class="mouth" data-lining></div>
-      </div>
       <div class="card reveal" data-card="invite">
         <div class="copy">
           <p class="bismillah" lang="ar" style="--d:.2s">بسم الله الرحمن الرحيم</p>
@@ -409,8 +396,6 @@ footer{padding:4vh 20px 9vh;text-align:center}
         </div>
         <div class="kids"><img src="assets/kids.jpg" alt="Ahmed and Heba as children, dressed as a little groom and bride" loading="lazy"></div>
       </div>
-      <svg class="sprig" data-sprig="1" viewBox="0 0 200 260" aria-hidden="true"></svg>
-      <svg class="silk" data-silk viewBox="0 0 320 220" aria-hidden="true"></svg>
     </div>
   </section>
 
@@ -434,7 +419,6 @@ footer{padding:4vh 20px 9vh;text-align:center}
           <p class="script done-msg" id="done" hidden>Today is the day</p>
         </div>
       </div>
-      <svg class="sprig" data-sprig="2" viewBox="0 0 200 260" aria-hidden="true"></svg>
     </div>
   </section>
 
@@ -453,7 +437,6 @@ footer{padding:4vh 20px 9vh;text-align:center}
             Open in Google Maps</a>
         </div>
       </div>
-      <svg class="silk" data-silk viewBox="0 0 320 220" aria-hidden="true"></svg>
     </div>
   </section>
 
@@ -484,7 +467,6 @@ footer{padding:4vh 20px 9vh;text-align:center}
           <p class="presence" style="--d:.95s">Your presence would make our day even more special</p>
         </div>
       </div>
-      <svg class="sprig" data-sprig="3" viewBox="0 0 200 260" aria-hidden="true"></svg>
     </div>
   </section>
 </main>
@@ -537,8 +519,8 @@ function spline(P, n = 22) {
   return out;
 }
 
-/* a satin ribbon that twists: width follows |cos|, front and back faces shaded apart */
-function ribbon(P, w, { period = 150, phase = 0, taper = true, alpha = 1, front = '#E6A0B3', backC = '#D0889E', shine = '#FADDE4', edge = '#B0627C' } = {}) {
+/* a satin ribbon: soft twists, a light sheen along one edge and a shaded other edge */
+function ribbon(P, w, { period = 260, phase = 0, taper = true, alpha = 1, front = '#E4A0B4', backC = '#D18BA1', shine = '#FBE1E8', shade = '#B8647F', edge = '#B0627C' } = {}) {
   const S = spline(P, 26), L = [0];
   for (let i = 1; i < S.length; i++) L.push(L[i - 1] + Math.hypot(S[i][0] - S[i - 1][0], S[i][1] - S[i - 1][1]));
   const tot = L[L.length - 1];
@@ -546,20 +528,21 @@ function ribbon(P, w, { period = 150, phase = 0, taper = true, alpha = 1, front 
     const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)];
     let tx = b[0] - a[0], ty = b[1] - a[1]; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
     const c = Math.cos(L[i] / period * Math.PI + phase);
-    let hw = w / 2 * (.3 + .7 * Math.abs(c));
-    if (taper) { const u = L[i] / tot; if (u > .93) hw *= Math.max(.35, 1 - (u - .93) * 9); }
+    let hw = w / 2 * (.42 + .58 * Math.abs(c));
+    if (taper) { const u = L[i] / tot; if (u > .94) hw *= Math.max(.5, 1 - (u - .94) * 8); }
     return { x: p[0], y: p[1], nx: -ty, ny: tx, hw, side: c >= 0 ? 1 : -1 };
   });
+  const strip = (seg, a, b) => {
+    const l = seg.map(q => `${f1(q.x + q.nx * q.hw * a)},${f1(q.y + q.ny * q.hw * a)}`), r = seg.map(q => `${f1(q.x + q.nx * q.hw * b)},${f1(q.y + q.ny * q.hw * b)}`).reverse();
+    return `M${l.join('L')}L${r.join('L')}Z`;
+  };
   let svg = '', seg = [pts[0]];
   const flush = () => {
     if (seg.length < 2) return;
-    const fr = seg[1].side > 0;
-    const l = seg.map(q => `${f1(q.x + q.nx * q.hw)},${f1(q.y + q.ny * q.hw)}`), r = seg.map(q => `${f1(q.x - q.nx * q.hw)},${f1(q.y - q.ny * q.hw)}`).reverse();
-    svg += `<path d="M${l.join('L')}L${r.join('L')}Z" fill="${fr ? front : backC}" stroke="${edge}" stroke-width=".7" stroke-opacity=".55" opacity="${alpha}"/>`;
-    if (fr) {
-      const h1 = seg.map(q => `${f1(q.x + q.nx * q.hw * .55)},${f1(q.y + q.ny * q.hw * .55)}`), h2 = seg.map(q => `${f1(q.x + q.nx * q.hw * .12)},${f1(q.y + q.ny * q.hw * .12)}`).reverse();
-      svg += `<path d="M${h1.join('L')}L${h2.join('L')}Z" fill="${shine}" opacity="${.55 * alpha}"/>`;
-    }
+    const fr = seg[1].side > 0, sgn = fr ? 1 : -1;
+    svg += `<path d="${strip(seg, 1, -1)}" fill="${fr ? front : backC}" stroke="${edge}" stroke-width=".8" stroke-opacity=".5" opacity="${alpha}"/>`;
+    svg += `<path d="${strip(seg, .2 * sgn, .62 * sgn)}" fill="${shine}" opacity="${(fr ? .6 : .3) * alpha}"/>`;
+    svg += `<path d="${strip(seg, -.55 * sgn, -1 * sgn)}" fill="${shade}" opacity="${.32 * alpha}"/>`;
   };
   for (let i = 1; i < pts.length; i++) { seg.push(pts[i]); if (pts[i].side !== pts[i - 1].side) { flush(); seg = [pts[i]]; } }
   flush();
@@ -593,59 +576,64 @@ function band(W, H, inset, bw, R) {
 
 /* one card's artwork for a W×H card; returns [back layer, front layer] */
 function cardArt(W, H, seed, opt = {}) {
-  const R = rng(seed), inset = 24, bw = 30;
+  const R = rng(seed), inset = 22, bw = 36, cid = 'bc' + seed + '_' + H;
   const B = band(W, H, inset + bw / 2, bw, R);
-  let back = `<g filter="url(#wc)">`;
-  back += `<path d="${B.outer} ${B.inner}" fill-rule="evenodd" fill="#A2A86B"/>`;
-  back += `<path d="${B.outer} ${B.inner}" fill-rule="evenodd" fill="#C3C690" opacity=".35" transform="translate(1.5 1.5)"/>`;
-  back += `<path d="${B.outer}" fill="none" stroke="#5F6A34" stroke-width="1.5" opacity=".85"/><path d="${B.inner}" fill="none" stroke="#5F6A34" stroke-width="1.3" opacity=".8"/>`;
-  // vine along the band, its leaves and little cream flowers
+  const ring = `${B.outer} ${B.inner}`;
+  let back = `<defs><clipPath id="${cid}"><path d="${ring}" clip-rule="evenodd"/></clipPath></defs><g filter="url(#wc)">`;
+  // the band: a pale sage wash that pools darker towards both edges, then a fine olive line on each edge
+  back += `<path d="${ring}" fill-rule="evenodd" fill="#B3B781"/>`;
+  back += `<g clip-path="url(#${cid})" fill="none"><path d="${B.outer}" stroke="#8C9558" stroke-width="16" opacity=".55"/><path d="${B.inner}" stroke="#8C9558" stroke-width="12" opacity=".45"/>
+    <path d="${B.outer}" stroke="#6F7A40" stroke-width="5" opacity=".45"/><path d="${B.inner}" stroke="#6F7A40" stroke-width="4" opacity=".4"/></g>`;
+  back += `<path d="${B.outer}" fill="none" stroke="#4F5A28" stroke-width="1.4" opacity=".85"/><path d="${B.inner}" fill="none" stroke="#4F5A28" stroke-width="1.2" opacity=".8"/>`;
+  // a vine along the band with leaves and many little cream flowers
   const M = B.mid;
-  back += `<path d="M${M.map(q => `${f1(q[0])},${f1(q[1])}`).join('L')}Z" fill="none" stroke="#66713A" stroke-width="1.1" opacity=".75"/>`;
-  let nextLeaf = 0, nextFlower = 30, flip = 1;
+  back += `<path d="M${M.map(q => `${f1(q[0])},${f1(q[1])}`).join('L')}Z" fill="none" stroke="#5E6A33" stroke-width="1" opacity=".7"/>`;
+  let nextLeaf = 0, nextFlower = 18, flip = 1;
   M.forEach(q => {
     if (q[4] >= nextLeaf) {
       const a = Math.atan2(q[3], q[2]) * 180 / Math.PI;
-      back += use(R() < .5 ? 'leaf' : 'leafL', q[0], q[1], .27 + R() * .07, a + 90 + flip * 55 + (R() - .5) * 20);
-      flip = -flip; nextLeaf = q[4] + 13 + R() * 6;
+      back += use(R() < .5 ? 'leaf' : 'leafL', q[0], q[1], .3 + R() * .08, a + 90 + flip * 50 + (R() - .5) * 18);
+      flip = -flip; nextLeaf = q[4] + 11 + R() * 5;
     }
-    if (q[4] >= nextFlower) { back += use('fCream', q[0], q[1], .78 + R() * .2, R() * 72); nextFlower = q[4] + 52 + R() * 34; }
+    if (q[4] >= nextFlower) { back += use('fCream', q[0] + (R() - .5) * 6, q[1] + (R() - .5) * 6, .92 + R() * .22, R() * 72); nextFlower = q[4] + 34 + R() * 22; }
   });
+  // satin tails from the bows, hanging down along the inside of the frame (the flowers lie over them)
+  const lb = [W * .27, 60 + H * .02], rb = [W * .73, 78 + H * .025], xi = inset + bw;
+  let tails = '';
+  if (opt.tails !== false) {
+    tails += ribbon([[lb[0] - 4, lb[1] + 6], [W * .2, lb[1] + 30], [xi + 16, H * .17], [xi + 22, H * .3], [xi + 12, H * .43], [xi + 20, H * .56], [xi + 14, H * .66]], 18, { phase: .6 });
+    tails += ribbon([[rb[0] + 4, rb[1] + 6], [W * .8, rb[1] + 30], [W - xi - 16, H * .22], [W - xi - 22, H * .36], [W - xi - 12, H * .5], [W - xi - 20, H * .63], [W - xi - 14, H * .76]], 18, { phase: 2 });
+  }
+  back += tails;
   // climbing stems with big flowers on both sides
   const xl = inset + bw / 2, xr = W - inset - bw / 2;
   const sides = opt.flowers || {
-    L: [['fCream', .06, 4, .9], ['fBurg', .3, 14, .74], ['leaf', .36], ['fCream', .4, 6, .95], ['fPink', .5, 12, .5], ['bud', .58, 10, .9], ['fBurg', .68, 16, .7], ['fCream', .8, 4, .9], ['fPink', .9, 10, .45]],
-    R: [['fCream', .05, -4, .9], ['fBurg', .2, -14, .66], ['fPink', .27, -10, .45], ['fBurg', .44, -14, .62], ['fCream', .54, -5, .95], ['bud', .6, -10, .9], ['fBurg', .74, -16, .72], ['fCream', .9, -4, .9]],
+    L: [['fCream', .06, 6, 1], ['fBurg', .29, 12, .92], ['fCream', .37, 8, 1], ['fPink', .47, 12, .62], ['bud', .56, 12, 1.1], ['fBurg', .66, 12, .88], ['fPink', .74, 18, .5], ['fCream', .83, 6, 1], ['fPink', .91, 10, .55]],
+    R: [['fCream', .05, -6, 1], ['fBurg', .19, -12, .86], ['fPink', .27, -14, .56], ['fBurg', .42, -12, .8], ['fCream', .52, -8, 1], ['bud', .58, -12, 1.1], ['fBurg', .72, -12, .9], ['fPink', .8, -16, .5], ['fCream', .9, -6, 1]],
   };
   for (const [side, list] of Object.entries(sides)) {
     const bx = side === 'L' ? xl : xr, dir = side === 'L' ? 1 : -1;
     const stem = [[bx, inset + 40]];
-    for (let t = .1; t < .96; t += .09) stem.push([bx + dir * (6 + Math.sin(t * 17 + seed) * 7), H * t]);
+    for (let t = .1; t < .96; t += .09) stem.push([bx + dir * (8 + Math.sin(t * 17 + seed) * 7), H * t]);
     stem.push([bx, H - inset - 40]);
-    back += `<path d="M${spline(stem, 10).map(p => `${f1(p[0])},${f1(p[1])}`).join('L')}" fill="none" stroke="#8A8540" stroke-width="2" opacity=".8"/>`;
-    for (const [id, t, dx = 0, s = 1] of list) {
+    back += `<path d="M${spline(stem, 10).map(p => `${f1(p[0])},${f1(p[1])}`).join('L')}" fill="none" stroke="#7E8540" stroke-width="2.2" opacity=".85"/>`;
+    for (const [id, t, dx = 0, sc = 1] of list) {
       const x = bx + dx, y = H * t;
-      if (id === 'leaf') { back += use('leaf', x, y, .55, dir * 40); continue; }
       if (id === 'fBurg' || id === 'fPink') {
-        for (let k = 0; k < 5; k++) back += use(k % 2 ? 'leafL' : 'leaf', x, y, .62 + R() * .3, (k * 95 + R() * 40 + (dir < 0 ? 180 : 0)));
-        back += use(id, x, y, s * 1.12, R() * 60);
-      } else if (id === 'bud') back += use('bud', x, y, s, dir * 25 + (R() - .5) * 20);
-      else back += use(id, x, y, s, R() * 72);
+        const n = id === 'fBurg' ? 6 : 4;
+        for (let k = 0; k < n; k++) back += use(k % 2 ? 'leafL' : 'leaf', x, y, (id === 'fBurg' ? .78 : .6) + R() * .3, k * (360 / n) + R() * 30);
+        back += use(id, x, y, sc, R() * 60);
+      } else if (id === 'bud') { back += use('leaf', x, y + 4, .5, dir * 60) + use('bud', x, y, sc, dir * 25 + (R() - .5) * 20); }
+      else back += use(id, x, y, sc, R() * 72);
     }
   }
   back += `</g>`;
 
-  // ribbons and bows lie over the margins, like the satin on the photograph's card
+  // the top swag, the bottom ribbon and the two bows lie over everything, as on the photograph's card
   let front = '';
-  const lb = [W * .26, 62 + H * .02], rb = [W * .74, 82 + H * .025];
-  if (opt.swag !== false) front += ribbon([lb, [W * .38, lb[1] - 16], [W * .52, lb[1] - 12], [W * .63, rb[1] - 18], rb], 15, { period: 120, phase: .4, taper: false });
-  if (opt.tails !== false) {
-    const k = H / 860;
-    front += ribbon([[lb[0] - 4, lb[1] + 4], [W * .2, lb[1] + 40 * k], [W * .135, H * .2], [W * .175, H * .3], [W * .13, H * .4], [W * .17, H * .5], [W * .13, H * .58]], 16, { period: 95, phase: 1.1 });
-    front += ribbon([[rb[0] + 4, rb[1] + 4], [W * .8, rb[1] + 40 * k], [W * .865, H * .25], [W * .83, H * .35], [W * .87, H * .46], [W * .83, H * .57], [W * .87, H * .68], [W * .84, H * .76]], 16, { period: 95, phase: 2.3 });
-  }
-  if (opt.bottom !== false) front += ribbon([[W * .1, H * .905], [W * .3, H * .952], [W * .5, H * .938], [W * .7, H * .956], [W * .9, H * .9]], 17, { period: 130, phase: .9, taper: false });
-  front += use('bow', lb[0], lb[1], .82, -8) + use('bow', rb[0], rb[1], .76, 9);
+  if (opt.swag !== false) front += ribbon([lb, [W * .38, lb[1] - 14], [W * .5, lb[1] - 8], [W * .62, rb[1] - 16], rb], 16, { period: 300, phase: .3, taper: false });
+  if (opt.bottom !== false) front += ribbon([[W * .09, H * .9], [W * .28, H * .95], [W * .5, H * .937], [W * .72, H * .953], [W * .91, H * .895]], 18, { period: 320, phase: .9, taper: false });
+  front += use('bow', lb[0], lb[1], .82, -7) + use('bow', rb[0], rb[1], .76, 8);
   return [back, `<g filter="url(#wc)">${front}</g>`];
 }
 
