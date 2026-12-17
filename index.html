@@ -14,93 +14,79 @@
 <meta property="og:image:height" content="628">
 <meta property="og:url" content="https://karimyoussef9.github.io/ahmed-heba/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#EDE5D8">
+<meta name="theme-color" content="#cfc3b3">
 <link rel="icon" href="assets/ah-wine.png">
+<link rel="preload" as="image" href="assets/card-top.jpg"><link rel="preload" as="image" href="assets/card-mid.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{
-  --wine:#8A1F4B;
-  --ink:#6A2C3C;          /* the brown-burgundy of the card's small capitals */
-  --rose:#E88CA4;
-  --blush:#FDE9EF;
-  --sage:#8E8B63;
-  --paper:#F7F1E5;
-  --linen:#EAE2D5;
+  --wine:#7b2a40;
+  --ink:#6a3b2e;            /* the warm brown of the card's small capitals */
+  --paper:#dcc6ae;
+  --table:#cfc3b3;
   --serif:'Cormorant Garamond',Garamond,'Times New Roman',serif;
+  --sc:'Cormorant SC','Cormorant Garamond',serif;
   --script:'Pinyon Script','Snell Roundhand',cursive;
   --quran:'Amiri Quran','Amiri',serif;
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .012' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .10 0'/%3E%3C/filter%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .9' numOctaves='2' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .3 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23h)'/%3E%3C/svg%3E");
+  --linen:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip;scroll-behavior:smooth}
 body{font-family:var(--serif);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;min-height:100vh;
-  background:var(--weave),radial-gradient(120% 60% at 20% 0%,#F4EEE5 0%,#EAE2D5 60%,#E2D8C9 100%);background-color:var(--linen)}
+  background:var(--linen),radial-gradient(90% 60% at 20% 0%,#ddd3c4 0%,#cfc3b3 55%,#c3b5a4 100%);background-color:var(--table)}
 body.locked{overflow:hidden;height:100vh}
 img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
 
-/* window light and leaf shadows falling across the table, as in the photograph */
+/* the afternoon light on the table: soft leaf shadows, drawn once */
 .shade{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.shade svg{position:absolute;right:-12%;top:-10%;width:min(110vw,900px);height:auto;opacity:.13;filter:blur(6px)}
-.shade::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 85% 5%,rgba(255,250,238,.45),transparent 70%)}
+.shade svg{position:absolute;right:-14%;top:-8%;width:min(120vw,980px);height:auto;opacity:.14;filter:blur(7px)}
+.shade::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 80% 0%,rgba(255,250,240,.5),transparent 70%)}
 
-/* ═════════ the card (one artwork shared by every section) ═════════ */
-.card{position:relative;width:100%;container-type:inline-size;background:var(--paper);
-  box-shadow:0 1px 1px rgba(80,60,40,.08),0 14px 22px -12px rgba(70,50,30,.35),0 40px 60px -30px rgba(70,50,30,.35)}
-.card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--grain),radial-gradient(130% 90% at 30% 10%,rgba(255,255,255,.35),transparent 60%)}
-.card > .art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
-.card > .art.back{z-index:2}
-.card > .art.front{z-index:4}
-.card > .copy{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}
-
-/* card typography, all in container units so a card reads the same at any size */
-.caps{font-family:'Cormorant SC',var(--serif);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:3.9cqw;line-height:1.5;color:var(--ink)}
-.caps.sm{font-size:3.3cqw;letter-spacing:.22em}
-.big{font-family:var(--serif);font-weight:300;color:var(--wine);line-height:.95;letter-spacing:.01em;font-variant-numeric:lining-nums}
-.script{font-family:var(--script);color:var(--wine);font-weight:400;line-height:1.1}
-.rule{display:flex;align-items:center;justify-content:center;gap:2.2cqw;width:38cqw;margin:2.6cqw auto;color:var(--wine)}
-.rule::before,.rule::after{content:"";flex:1;height:1px;background:currentColor;opacity:.55}
-.rule i{width:1.7cqw;height:1.7cqw;transform:rotate(45deg);background:currentColor;flex:none;border-radius:.2cqw;box-shadow:0 0 0 .5cqw var(--paper),0 0 0 .7cqw currentColor;opacity:.85}
-
-/* ═════════ envelope intro ═════════ */
-.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;transition:opacity .6s ease,visibility .6s;
-  background:var(--weave),radial-gradient(110% 80% at 50% 40%,#F3ECE2 0%,#E8DFD1 70%,#DDD2C1 100%);background-color:var(--linen)}
+/* ═════════ the envelope ═════════ */
+.intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s;
+  background:var(--linen),radial-gradient(100% 70% at 50% 30%,#e0d6c7 0%,#cfc3b3 65%,#c2b4a2 100%);background-color:var(--table)}
 .intro.done{opacity:0;visibility:hidden;pointer-events:none}
 .intro .props{position:absolute;inset:0;pointer-events:none;transition:opacity .8s ease}
+.intro .props img{position:absolute}
+.intro .props .lin{left:-30%;top:-26%;width:90%;opacity:.55;filter:blur(1.5px);transform:rotate(-14deg);mask-image:radial-gradient(60% 60% at 50% 50%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(60% 60% at 50% 50%,#000 30%,transparent 80%)}
 .intro.s3 .props,.intro.s1 .words{opacity:0}
-.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;z-index:2}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center;z-index:2;perspective:1400px}
 .words{transition:opacity .6s ease}
-.words .script{font-size:clamp(34px,10vw,46px);color:var(--wine)}
-.words .caps{font-size:12px;letter-spacing:.38em;margin-top:2px;color:var(--ink)}
-.tap{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:#7c6a55;animation:breathe 2.6s ease-in-out infinite;transition:opacity .4s}
+.words .script{font-family:var(--script);font-size:clamp(36px,10vw,48px);color:var(--wine);line-height:1.1}
+.words .caps{font-family:var(--sc);font-weight:700;font-size:12px;letter-spacing:.42em;margin-top:4px;color:var(--ink);text-transform:uppercase}
+.tap{font-family:var(--sc);font-weight:700;font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:#7c6a55;animation:breathe 2.6s ease-in-out infinite;transition:opacity .4s}
 @keyframes breathe{50%{opacity:.35}}
 .intro.s1 .tap{opacity:0;animation:none}
 
-.env{position:relative;width:min(86vw,440px);aspect-ratio:1.42;animation:envIn 1.1s cubic-bezier(.2,.8,.2,1) both .1s;
-  transform:rotateX(6deg);transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
-.stage{perspective:1400px}
-@keyframes envIn{from{opacity:0;transform:translateY(24px) rotateX(6deg)}to{opacity:1;transform:rotateX(6deg)}}
-.env .eback{position:absolute;inset:0;border-radius:5px;background:var(--grain),linear-gradient(170deg,#6E7842,#5E6837);
-  box-shadow:0 30px 44px -22px rgba(50,40,15,.75),0 10px 16px -8px rgba(50,40,15,.45)}
-.env .lining{position:absolute;inset:3.5% 3.5% 0;overflow:hidden;border-radius:2px}
-.env .lining svg{display:block;width:100%;height:100%}
-.env .slot{position:absolute;left:8%;right:8%;top:7%;bottom:3px;clip-path:inset(-400% -20% 0 -20%);z-index:2}
-.env .slot .card{position:absolute;left:0;right:0;top:0;transition:transform 1.15s cubic-bezier(.3,.7,.2,1)}
+.env{position:relative;width:min(86vw,440px);aspect-ratio:1.42;transform:rotateX(7deg);animation:envIn 1.1s cubic-bezier(.2,.8,.2,1) both .1s;transition:transform 1s cubic-bezier(.45,0,.2,1)}
+@keyframes envIn{from{opacity:0;transform:translateY(26px) rotateX(7deg)}to{opacity:1;transform:rotateX(7deg)}}
+.env .eback{position:absolute;inset:0;border-radius:5px;background:url(assets/olive.jpg) center/256px 256px;filter:brightness(.72);
+  box-shadow:0 32px 46px -24px rgba(45,35,12,.8),0 10px 16px -8px rgba(45,35,12,.45)}
+.env .lining{position:absolute;inset:3% 3% 0;overflow:hidden;border-radius:2px;background:url(assets/lining.jpg) center/cover}
+.env .slot{position:absolute;left:8%;right:8%;top:6%;bottom:3px;clip-path:inset(-400% -20% 0 -20%);z-index:2}
+.card-mini{position:absolute;left:0;right:0;top:0;aspect-ratio:600/840;background:url(assets/card-mini.jpg) center/100% 100%;border-radius:2px;
+  box-shadow:0 2px 3px rgba(60,40,20,.25);transition:transform 1.15s cubic-bezier(.3,.7,.2,1);transform-origin:50% 0;
+  display:flex;flex-direction:column;align-items:center;text-align:center;padding:22% 18% 0;container-type:inline-size}
+.card-mini .caps{font-family:var(--sc);font-weight:700;font-size:3cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);line-height:1.6}
+.card-mini .big{font-family:var(--serif);font-weight:400;font-size:14cqw;line-height:1;color:var(--wine);margin-top:3cqw}
+.card-mini .amp{font-family:var(--script);font-size:9cqw;color:var(--wine);line-height:1.1}
+.card-mini .orn{width:30cqw;margin:3cqw auto}
 .env .efront{position:absolute;inset:0;z-index:3;pointer-events:none}
-.env .efront > div{position:absolute;inset:0;background-image:var(--grain)}
-.env .fl{clip-path:polygon(0 0,50% 52%,0 100%);background-color:#7A8551;background-image:var(--grain),linear-gradient(100deg,#86915A,#717C47)}
-.env .fr{clip-path:polygon(100% 0,50% 52%,100% 100%);background-color:#727D48;background-image:var(--grain),linear-gradient(260deg,#7E8954,#687240)}
-.env .fb{clip-path:polygon(0 100%,50% 44%,100% 100%);background-color:#78834F;background-image:var(--grain),linear-gradient(180deg,#828D58 0%,#747F4B 55%,#6B7543 100%);filter:drop-shadow(0 -3px 3px rgba(25,25,8,.28))}
-.env .fb::after,.env .fl::after,.env .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%)}
+.env .efront > div{position:absolute;inset:0;background:url(assets/olive.jpg) center/256px 256px}
+.env .fl{clip-path:polygon(0 0,50% 52%,0 100%);filter:brightness(1.04)}
+.env .fr{clip-path:polygon(100% 0,50% 52%,100% 100%);filter:brightness(.94)}
+.env .fb{clip-path:polygon(0 100%,50% 44%,100% 100%);filter:brightness(.99) drop-shadow(0 -3px 3px rgba(25,25,8,.3))}
+.env .fl::after,.env .fr::after,.env .fb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%)}
 .flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:4;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);
-  background:var(--grain),linear-gradient(180deg,#8E995F 0%,#7E8951 55%,#6F7A46 100%);filter:drop-shadow(0 4px 4px rgba(25,25,8,.35));transition:transform .42s cubic-bezier(.55,0,.9,.6)}
-.flap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%),linear-gradient(90deg,rgba(0,0,0,.08),transparent 18%,transparent 82%,rgba(0,0,0,.1))}
+  background:url(assets/olive.jpg) center/256px 256px;filter:brightness(1.1) drop-shadow(0 4px 4px rgba(25,25,8,.35));transition:transform .42s cubic-bezier(.55,0,.9,.6)}
+.flap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),transparent 45%),linear-gradient(90deg,rgba(0,0,0,.08),transparent 18%,transparent 82%,rgba(0,0,0,.1))}
 .flap-open{position:absolute;left:0;right:0;bottom:100%;height:56%;z-index:1;transform-origin:50% 100%;transform:scaleY(0);clip-path:polygon(0 100%,50% 0,100% 100%);
-  background:#6A7440;transition:transform .55s cubic-bezier(.15,.5,.3,1) .4s}
-.flap-open svg{position:absolute;inset:0;width:100%;height:100%;clip-path:polygon(4% 100%,50% 6%,96% 100%)}
+  background:url(assets/olive.jpg) center/256px 256px;filter:brightness(.8);transition:transform .55s cubic-bezier(.15,.5,.3,1) .4s}
+.flap-open::after{content:"";position:absolute;inset:0;background:url(assets/lining.jpg) center/cover;clip-path:polygon(4% 100%,50% 7%,96% 100%)}
 .seal{position:absolute;z-index:6;left:50%;top:56%;width:clamp(92px,25vw,114px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;border-radius:50%;
   transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .45s ease;filter:drop-shadow(0 6px 6px rgba(50,8,22,.5))}
 .seal svg{width:100%;height:100%;display:block}
@@ -108,90 +94,90 @@ button{font:inherit;color:inherit;cursor:pointer}
 .intro.s1 .seal{transform:translate(-50%,-62%) scale(1.12);opacity:0;pointer-events:none}
 .intro.s1 .flap{transform:scaleY(0)}
 .intro.s1 .flap-open{transform:scaleY(1)}
-.intro.s2 .slot .card{transform:translateY(-58%)}
-.intro.s3 .env{transform:translateY(8vh) scale(1.04) rotateX(0)}
-.skip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8c7c66;background:none;border:0;opacity:0;transition:opacity .4s;pointer-events:none}
+.intro.s2 .card-mini{transform:translateY(-58%)}
+.intro.s3 .env{transform:rotateX(0)}
+.intro.s3 .slot{clip-path:none;z-index:20}
+.intro.s3 .card-mini{transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .5s ease .5s;opacity:0}
+.skip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-family:var(--sc);font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8c7c66;background:none;border:0;opacity:0;transition:opacity .4s;pointer-events:none}
 .intro.s1 .skip{opacity:.8;pointer-events:auto}
 
-/* ═════════ the sheet: one tall card that holds the whole invitation ═════════ */
+/* ═════════ the card, grown tall to hold the whole invitation ═════════ */
 main{position:relative;z-index:1}
-.sheet{position:relative;width:min(100vw,580px);margin:0 auto;container-type:inline-size;background:var(--paper);
-  box-shadow:0 1px 1px rgba(80,60,40,.08),0 24px 40px -20px rgba(70,50,30,.4)}
-.sheet::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--grain),radial-gradient(120% 40% at 30% 0%,rgba(255,255,255,.4),transparent 70%)}
-.sheet > .art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
-.sheet > .art.back{z-index:2}
-.sheet > .art.front{z-index:4}
-.sheet > .copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16cqw 15.5cqw 14cqw}
-.sheet section{width:100%;display:flex;flex-direction:column;align-items:center;padding:5cqw 0}
-.blk{opacity:0;transform:translateY(12px);transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.sheet{position:relative;width:min(100vw,600px);margin:0 auto;container-type:inline-size;background-color:var(--paper);
+  background-repeat:no-repeat;background-size:100% 100%;
+  box-shadow:0 2px 2px rgba(60,40,20,.12),0 30px 50px -24px rgba(60,40,20,.5)}
+@media (min-width:640px){.sheet{margin:7vh auto;border-radius:3px}}
+.copy{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:26cqw 25cqw var(--pb,55.4cqw)}
+.copy section{width:100%;display:flex;flex-direction:column;align-items:center;padding:4cqw 0}
+.blk{opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .blk.in{opacity:1;transform:none}
-.div{width:62cqw;margin:4cqw auto 3cqw;display:block}
-@media (min-width:640px){.sheet{margin:6vh auto}}
+.orn{width:30cqw;display:block;margin:2.5cqw auto}
+.caps{font-family:var(--sc);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:3.1cqw;line-height:1.6;color:var(--ink)}
+.caps.sm{font-size:2.7cqw;letter-spacing:.22em}
+.big{font-family:var(--serif);font-weight:400;color:var(--wine);line-height:.95;letter-spacing:.01em;font-variant-numeric:lining-nums}
+.script{font-family:var(--script);color:var(--wine);font-weight:400;line-height:1.1}
+.wide{width:68cqw;margin-left:-9cqw;margin-right:-9cqw}
 
 /* film */
-.film .script{font-size:8.4cqw}
-.screen{position:relative;width:100%;margin-top:4cqw;aspect-ratio:848/480;background:#d9cdbb;
-  box-shadow:0 0 0 1.2cqw #fffaf0,0 0 0 1.45cqw rgba(138,31,75,.4),0 8px 18px -8px rgba(60,30,20,.45)}
+.film .script{font-size:7cqw}
+.screen{position:relative;width:70cqw;margin:3.5cqw -10cqw 0;aspect-ratio:848/480;background:#d9cdbb;
+  box-shadow:0 0 0 1.1cqw #f3eadb,0 0 0 1.3cqw rgba(123,42,64,.4),0 10px 22px -8px rgba(60,30,20,.5)}
 .screen video{width:100%;height:100%;object-fit:cover}
 .screen .first{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
-.film .names{font-size:9.6cqw;margin-top:5cqw}
-.film .when{margin-top:1.4cqw}
-.controls{display:flex;gap:6cqw;justify-content:center;margin-top:2.6cqw}
-.controls button{background:none;border:0;border-bottom:1px solid rgba(106,44,60,.35);padding:.6cqw .4cqw;font-size:2.7cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
-.controls button[hidden]{display:none}
+.film .names{font-size:8.2cqw;margin-top:4.5cqw;white-space:nowrap}
+.film .when{margin-top:1.2cqw;white-space:nowrap}
+.controls{display:flex;gap:5cqw;justify-content:center;margin-top:2.4cqw}
+.controls button{background:none;border:0;border-bottom:1px solid rgba(106,59,46,.35);padding:.5cqw .3cqw;font-family:var(--sc);font-weight:700;font-size:2.5cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
 
 /* invitation */
-.bismillah{font-family:var(--quran);font-size:5cqw;color:var(--wine);line-height:1.6;direction:rtl}
-.ayah{font-family:var(--quran);font-size:3.1cqw;line-height:2;color:var(--ink);direction:rtl;margin-top:.6cqw}
+.bismillah{font-family:var(--quran);font-size:4.6cqw;color:var(--wine);line-height:1.6;direction:rtl}
+.ayah{font-family:var(--quran);font-size:3.3cqw;line-height:2;color:var(--ink);direction:rtl;margin-top:.6cqw}
 .ayah .br{color:var(--wine)}
-.couple{display:flex;align-items:baseline;justify-content:center;gap:2.4cqw;margin-top:1.6cqw}
-.couple .big{font-size:10cqw}
-.couple .script{font-size:9.5cqw;transform:translateY(-.6cqw)}
-.kids{width:42cqw;aspect-ratio:.86;margin-top:6cqw;border-radius:50% 50% 0 0/36% 36% 0 0;overflow:hidden;box-shadow:0 0 0 1.1cqw var(--paper),0 0 0 1.35cqw rgba(138,31,75,.5)}
-.kids img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:sepia(.12) saturate(1.04) contrast(1.02)}
+.couple{display:flex;align-items:baseline;justify-content:center;gap:2cqw;margin:1.2cqw 0;white-space:nowrap}
+.couple .big{font-size:8.6cqw}
+.couple .script{font-size:8cqw;transform:translateY(-.5cqw)}
 
 /* save the date */
-.date .day{font-size:30cqw;margin-top:.5cqw}
-.date .month{font-size:11cqw;margin-top:-3.2cqw}
-.count{display:flex;justify-content:center;gap:5cqw;margin-top:3.2cqw}
-.count div{display:flex;flex-direction:column;align-items:center;min-width:10cqw}
-.count b{font-family:var(--serif);font-weight:400;font-size:8cqw;line-height:1;color:var(--wine);font-variant-numeric:lining-nums tabular-nums}
-.count span{font-size:2.4cqw;letter-spacing:.24em;text-transform:uppercase;margin-top:1.4cqw}
-.done-msg{font-size:9cqw;margin-top:3cqw}
+.date .day{font-size:26cqw;margin-top:.5cqw;line-height:.9}
+.date .month{font-size:9.5cqw;margin-top:-2.4cqw}
+.count{display:flex;justify-content:center;gap:3.8cqw;margin-top:3cqw}
+.count div{display:flex;flex-direction:column;align-items:center;min-width:9cqw}
+.count b{font-family:var(--serif);font-weight:400;font-size:7.4cqw;line-height:1;color:var(--wine);font-variant-numeric:lining-nums tabular-nums}
+.count span{font-family:var(--sc);font-weight:700;font-size:2.1cqw;letter-spacing:.22em;text-transform:uppercase;margin-top:1.2cqw}
+.done-msg{font-size:8cqw;margin-top:3cqw}
 
 /* venue */
-.venue .place{font-size:13.5cqw;margin-top:3cqw}
-.venue .script{font-size:9cqw;margin-top:1cqw}
-.btn{display:inline-flex;align-items:center;gap:2cqw;margin-top:4.5cqw;padding:2.6cqw 5.5cqw;border:1px solid var(--wine);border-radius:999px;background:transparent;color:var(--wine);
-  font-family:var(--serif);font-weight:600;font-size:3cqw;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s}
-.btn:hover,.btn:focus-visible{background:var(--wine);color:#fff8f2}
-.btn svg{width:3.4cqw;height:3.4cqw}
+.venue .place{font-size:11cqw;margin-top:2.4cqw;white-space:nowrap}
+.venue .script{font-size:8cqw;margin-top:.8cqw}
+.btn{display:inline-flex;align-items:center;gap:1.8cqw;margin-top:4cqw;padding:2.4cqw 5cqw;border:1px solid var(--wine);border-radius:999px;background:transparent;color:var(--wine);
+  font-family:var(--sc);font-weight:700;font-size:2.7cqw;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .3s,color .3s}
+.btn:hover,.btn:focus-visible{background:var(--wine);color:#f6ecdf}
+.btn svg{width:3.2cqw;height:3.2cqw}
 
 /* rsvp */
-.reply .place{font-size:16cqw;margin-top:1.5cqw;letter-spacing:.06em}
-.reply .presence{font-family:var(--serif);font-style:italic;font-size:4.3cqw;line-height:1.5;color:var(--ink);margin-top:2.6cqw;max-width:54cqw}
-form{width:100%;margin-top:3cqw;display:flex;flex-direction:column;gap:2.6cqw;text-align:left}
-.fld span,legend{display:block;font-size:2.7cqw;letter-spacing:.22em;text-transform:uppercase;margin-bottom:1cqw;color:var(--ink)}
-.fld input,.fld textarea{width:100%;font:inherit;font-size:max(16px,4cqw);color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(106,44,60,.4);padding:1cqw 0;outline:none;border-radius:0}
+.reply .place{font-size:13cqw;margin-top:1.2cqw;letter-spacing:.06em}
+.reply .presence{font-family:var(--serif);font-style:italic;font-size:4cqw;line-height:1.5;color:var(--ink);margin-top:2.4cqw}
+form{width:100%;margin-top:2.5cqw;display:flex;flex-direction:column;gap:2.4cqw;text-align:left}
+.fld span,legend{display:block;font-family:var(--sc);font-weight:700;font-size:2.5cqw;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.8cqw;color:var(--ink)}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:max(16px,3.8cqw);color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(106,59,46,.4);padding:1cqw 0;outline:none;border-radius:0}
 .fld input:focus,.fld textarea:focus{border-color:var(--wine)}
 fieldset{border:0}
-.opts{display:flex;flex-direction:column;gap:1.4cqw;font-size:4.2cqw}
+.opts{display:flex;flex-direction:column;gap:1.2cqw;font-size:3.8cqw}
 .opts label{display:flex;align-items:center;gap:2cqw}
-.opts input{accent-color:var(--wine);width:4cqw;height:4cqw}
+.opts input{accent-color:var(--wine);width:3.6cqw;height:3.6cqw}
 .step{display:flex;align-items:center;gap:4cqw}
-.step button{width:8cqw;height:8cqw;border-radius:50%;border:1px solid var(--wine);background:none;color:var(--wine);font-size:5cqw;line-height:1}
-.step output{font-size:6cqw;min-width:5cqw;text-align:center;color:var(--wine)}
-form .btn{align-self:center;margin-top:1cqw}
-.err{color:#a3243b;font-size:3.4cqw;min-height:1em}
-.thanks{font-family:var(--script);font-size:8cqw;color:var(--wine);margin-top:4cqw}
-[hidden]{display:none!important}
+.step button{width:7.5cqw;height:7.5cqw;border-radius:50%;border:1px solid var(--wine);background:none;color:var(--wine);font-size:4.5cqw;line-height:1}
+.step output{font-size:5.5cqw;min-width:5cqw;text-align:center;color:var(--wine)}
+form .btn{align-self:center;margin-top:.5cqw}
+.err{color:#a3243b;font-size:3.2cqw;min-height:1em}
+.thanks{font-family:var(--script);font-size:7cqw;color:var(--wine);margin-top:3cqw}
 
-/* closing */
-.wish .script{font-size:9cqw}
-.closing{padding-top:6cqw}
-.monogram{width:24cqw;margin:0 auto;opacity:.9}
-.sig{font-family:var(--script);font-size:9.5cqw;color:var(--wine);line-height:1.1;margin-top:2cqw}
-.sig small{display:block;font-family:var(--serif);font-size:2.6cqw;letter-spacing:.4em;color:var(--ink);margin-top:1cqw}
+/* closing, just above the children */
+.wish .script{font-size:8cqw}
+.closing{padding-top:5cqw;padding-bottom:2cqw}
+.monogram{width:20cqw;margin:0 auto;opacity:.9}
+.sig{font-family:var(--script);font-size:8.5cqw;color:var(--wine);line-height:1.1;margin-top:1.5cqw;white-space:nowrap}
+.sig small{display:block;font-family:var(--sc);font-weight:700;font-size:2.4cqw;letter-spacing:.4em;color:var(--ink);margin-top:1cqw}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
@@ -200,101 +186,16 @@ form .btn{align-self:center;margin-top:1cqw}
 </head>
 <body class="locked">
 
-<!-- the drawing kit: every flower, leaf and bow is drawn once here and reused -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <!-- watercolour: wobbly pigment edges and granulation -->
-    <filter id="wc" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="t"/>
-      <feDisplacementMap in="SourceGraphic" in2="t" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="2" result="g"/>
-      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.22 1.06" result="ga"/>
-      <feComposite in="d" in2="ga" operator="in"/>
-    </filter>
-
-    <linearGradient id="gBurg" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#4C0A26"/><stop offset=".55" stop-color="#7B1A40"/><stop offset="1" stop-color="#A9446A"/></linearGradient>
-    <linearGradient id="gBurg2" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#5A0E2E"/><stop offset=".6" stop-color="#8E2A52"/><stop offset="1" stop-color="#C46A8C"/></linearGradient>
-    <linearGradient id="gPink" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#B4506F"/><stop offset=".45" stop-color="#DB86A0"/><stop offset="1" stop-color="#F6CDD8"/></linearGradient>
-    <linearGradient id="gLeaf" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#5E6A33"/><stop offset="1" stop-color="#97A05C"/></linearGradient>
-    <linearGradient id="gLeafL" x1=".5" y1="1" x2=".5" y2="0"><stop offset="0" stop-color="#7D8A48"/><stop offset="1" stop-color="#B9BE80"/></linearGradient>
-    <linearGradient id="gRib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2BFCC"/><stop offset=".5" stop-color="#DE8FA6"/><stop offset="1" stop-color="#C46F8A"/></linearGradient>
-    <radialGradient id="gWax" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#B23A66"/><stop offset=".55" stop-color="#8A1F4B"/><stop offset="1" stop-color="#5C0E30"/></radialGradient>
-
-    <!-- leaf, drawn upwards from its stalk at 0,0 -->
-    <g id="leaf">
-      <path d="M0 0C9-12 13-34 0-60C-13-34-9-12 0 0Z" fill="url(#gLeaf)"/>
-      <path d="M0-2C1-20 1-40 0-57" stroke="#55602D" stroke-width=".9" fill="none" opacity=".7"/>
-      <path d="M0-18L6-26M0-30L6-38M0-24L-6-32M0-38L-5-45" stroke="#55602D" stroke-width=".5" opacity=".45"/>
-    </g>
-    <g id="leafL">
-      <path d="M0 0C9-12 13-34 0-60C-13-34-9-12 0 0Z" fill="url(#gLeafL)"/>
-      <path d="M0-2C1-20 1-40 0-57" stroke="#6B7639" stroke-width=".8" fill="none" opacity=".6"/>
-    </g>
-
-    <!-- burgundy double flower (ranunculus / camellia), radius ~58 -->
-    <g id="fBurg">
-      <path id="ringA" d="M0 0C-24-8-34-40-17-55C-9-61 0-56 1-58C3-61 11-61 17-55C33-40 24-8 0 0Z" fill="url(#gBurg)"/>
-      <use href="#ringA" transform="rotate(51)"/><use href="#ringA" transform="rotate(103)"/><use href="#ringA" transform="rotate(154)"/>
-      <use href="#ringA" transform="rotate(206)"/><use href="#ringA" transform="rotate(257)"/><use href="#ringA" transform="rotate(309)"/>
-      <g opacity=".6" stroke="#E5A2BD" stroke-width="1.6" fill="none" stroke-linecap="round">
-        <path d="M-12-50C-6-55 6-55 12-50"/><path d="M36-34C43-28 46-18 45-11"/><path d="M-38-30C-45-22-47-12-45-5"/>
-        <path d="M44 22C41 31 34 39 27 42"/><path d="M-27 43C-35 39-41 31-44 23"/><path d="M8 52C2 55-6 55-12 52"/>
-      </g>
-      <g transform="rotate(25) scale(.7)">
-        <path id="ringB" d="M0 0C-24-8-34-40-17-55C-9-61 9-61 17-55C33-40 24-8 0 0Z" fill="url(#gBurg2)"/>
-        <use href="#ringB" transform="rotate(60)"/><use href="#ringB" transform="rotate(120)"/><use href="#ringB" transform="rotate(180)"/><use href="#ringB" transform="rotate(240)"/><use href="#ringB" transform="rotate(300)"/>
-      </g>
-      <g transform="rotate(8) scale(.42)">
-        <use href="#ringA"/><use href="#ringA" transform="rotate(72)"/><use href="#ringA" transform="rotate(144)"/><use href="#ringA" transform="rotate(216)"/><use href="#ringA" transform="rotate(288)"/>
-      </g>
-      <circle r="8" fill="#3E0820"/>
-      <g fill="#F4E4C4"><circle cx="0" cy="-5.5" r="1.6"/><circle cx="5" cy="-2" r="1.5"/><circle cx="3.5" cy="4.5" r="1.5"/><circle cx="-3.5" cy="4.5" r="1.5"/><circle cx="-5" cy="-2" r="1.5"/><circle r="1.4"/></g>
-    </g>
-
-    <!-- pink open flower (hellebore / anemone), radius ~58 -->
-    <g id="fPink">
-      <g id="pp"><path d="M0 0C-27-9-35-45-13-57C-3-62 9-61 17-55C35-41 25-9 0 0Z" fill="url(#gPink)"/>
-        <path d="M0-4C-3-20-4-36-2-50M0-4C3-18 6-32 7-46M0-4C-7-18-11-30-12-42" stroke="#B4506F" stroke-width=".8" fill="none" opacity=".45"/></g>
-      <use href="#pp" transform="rotate(72)"/><use href="#pp" transform="rotate(144)"/><use href="#pp" transform="rotate(216)"/><use href="#pp" transform="rotate(288)"/>
-      <circle r="13" fill="#C7C26A"/><circle r="7" fill="#8F9A43"/>
-      <g fill="#E9C54E"><circle cx="0" cy="-11" r="1.9"/><circle cx="9" cy="-6" r="1.9"/><circle cx="10" cy="5" r="1.9"/><circle cx="2" cy="11" r="1.9"/><circle cx="-8" cy="7" r="1.9"/><circle cx="-10" cy="-4" r="1.9"/><circle cx="-4" cy="-10" r="1.6"/><circle cx="6" cy="9" r="1.6"/></g>
-    </g>
-
-    <!-- small cream five-petal flower with an olive outline, radius ~13 -->
-    <g id="fCream">
-      <ellipse id="cp" cx="0" cy="-6.6" rx="4.9" ry="6.4" fill="#FCF7EA" stroke="#5F6A34" stroke-width=".85"/>
-      <use href="#cp" transform="rotate(72)"/><use href="#cp" transform="rotate(144)"/><use href="#cp" transform="rotate(216)"/><use href="#cp" transform="rotate(288)"/>
-      <circle r="3.1" fill="#E3B23C"/><circle r="1.3" fill="#B47A1E"/>
-    </g>
-
-    <!-- burgundy bud with sepals -->
-    <g id="bud">
-      <path d="M0-30C9-24 10-10 0-4C-10-10-9-24 0-30Z" fill="url(#gBurg2)"/>
-      <path d="M0-2C-6-6-9-12-8-18C-4-12-2-8 0-6C2-8 4-12 8-18C9-12 6-6 0-2Z" fill="#6E7A3B"/>
-      <path d="M0 0V-4" stroke="#6E7A3B" stroke-width="1.5"/>
-    </g>
-
-    <!-- satin bow; loops and knot only, the tails are drawn as ribbon -->
-    <g id="bow">
-      <path d="M0 0C-12-14-44-30-64-24C-80-18-74 0-56 3C-36 6-14 3 0 0Z" fill="url(#gRib)" stroke="#B0627C" stroke-width="1"/>
-      <path d="M0 0C-16-10-40-18-56-15C-44-8-24-3 0 0Z" fill="#B95E7B" opacity=".5"/>
-      <path d="M-62-22C-50-28-32-24-16-11" stroke="#FBE1E8" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>
-      <path d="M0 0C12-14 44-30 64-24C80-18 74 0 56 3C36 6 14 3 0 0Z" fill="url(#gRib)" stroke="#B0627C" stroke-width="1"/>
-      <path d="M0 0C16-10 40-18 56-15C44-8 24-3 0 0Z" fill="#B95E7B" opacity=".5"/>
-      <path d="M62-22C50-28 32-24 16-11" stroke="#FBE1E8" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>
-      <path d="M-8-8C-4-11 4-11 8-8C10-3 10 4 7 8C3 10-3 10-7 8C-10 4-10-3-8-8Z" fill="#D9879F" stroke="#B0627C" stroke-width="1"/>
-      <path d="M-6-7C-2-10 3-10 6-7" stroke="#FBE1E8" stroke-width="2" fill="none" opacity=".85" stroke-linecap="round"/>
-    </g>
-
-    <!-- wax seal with the couple's monogram -->
+    <radialGradient id="gWax" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#a8375f"/><stop offset=".55" stop-color="#7b2a40"/><stop offset="1" stop-color="#4e0e28"/></radialGradient>
     <g id="wax">
       <path d="M50 3C60 2 64 8 72 9C81 11 88 13 91 22C94 30 98 37 97 47C96 57 99 63 94 72C89 80 85 87 76 91C67 95 61 99 50 97C39 98 33 95 25 91C16 87 10 81 7 72C3 63 2 56 3 47C3 38 4 30 9 22C14 14 20 11 29 9C37 7 41 3 50 3Z" fill="url(#gWax)"/>
-      <path d="M14 40C18 24 30 14 46 12" stroke="#D8779E" stroke-width="5" fill="none" opacity=".28" stroke-linecap="round"/>
-      <path d="M86 58C84 72 74 84 60 88" stroke="#3E0820" stroke-width="5" fill="none" opacity=".3" stroke-linecap="round"/>
-      <circle cx="50" cy="50" r="33" fill="none" stroke="#5C0E30" stroke-width="2.2" opacity=".55"/>
-      <circle cx="50" cy="50" r="30.5" fill="none" stroke="#C25480" stroke-width="1" opacity=".55"/>
+      <path d="M14 40C18 24 30 14 46 12" stroke="#d8779e" stroke-width="5" fill="none" opacity=".28" stroke-linecap="round"/>
+      <path d="M86 58C84 72 74 84 60 88" stroke="#3e0820" stroke-width="5" fill="none" opacity=".3" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#4e0e28" stroke-width="2.2" opacity=".55"/>
+      <circle cx="50" cy="50" r="30.5" fill="none" stroke="#c25480" stroke-width="1" opacity=".55"/>
       <image href="assets/ah-ivory.png" x="20" y="31" width="60" height="38" opacity=".78"/>
-      <path d="M22 26C30 15 44 11 56 12" stroke="#E07AA2" stroke-width="2.4" fill="none" opacity=".35" stroke-linecap="round"/>
     </g>
   </defs>
 </svg>
@@ -305,7 +206,7 @@ form .btn{align-self:center;margin-top:1cqw}
 
 <!-- ═════════ envelope ═════════ -->
 <div class="intro" id="intro" role="dialog" aria-label="Wedding invitation envelope">
-  <div class="props" id="introProps" aria-hidden="true"></div>
+  <div class="props" aria-hidden="true"><img class="lin" src="assets/lining.jpg" alt=""></div>
   <div class="stage">
     <div class="words">
       <div class="script">You're invited</div>
@@ -313,20 +214,17 @@ form .btn{align-self:center;margin-top:1cqw}
     </div>
     <div class="env" id="env">
       <div class="eback"></div>
-      <div class="lining" data-lining></div>
-      <div class="slot"><div class="card" data-card="mini" style="aspect-ratio:600/800">
-        <div class="copy" style="padding:24cqw 16cqw 0">
-          <p class="caps sm">Together with<br>our families</p>
-          <div class="rule"><i></i></div>
-          <div class="big" style="font-size:15cqw;margin-top:1cqw">Ahmed</div>
-          <div class="script" style="font-size:10cqw">&amp;</div>
-          <div class="big" style="font-size:15cqw">Heba</div>
-          <div class="rule"><i></i></div>
-          <p class="caps sm">We joyfully invite you<br>to celebrate our wedding</p>
-        </div>
+      <div class="lining"></div>
+      <div class="slot"><div class="card-mini" id="mini">
+        <p class="caps">Together with<br>our families</p>
+        <div class="big">Ahmed</div>
+        <div class="amp">&amp;</div>
+        <div class="big" style="margin-top:0">Heba</div>
+        <img class="orn" src="assets/ornament.png" alt="">
+        <p class="caps">We joyfully invite you<br>to celebrate our wedding</p>
       </div></div>
       <div class="efront"><div class="fl"></div><div class="fr"></div><div class="fb"></div></div>
-      <div class="flap"></div><div class="flap-open" data-lining></div>
+      <div class="flap"></div><div class="flap-open"></div>
       <button class="seal" id="seal" aria-label="Open the invitation"><svg viewBox="0 0 100 100"><use href="#wax"/></svg></button>
     </div>
     <p class="tap">Tap the seal to open</p>
@@ -336,7 +234,7 @@ form .btn{align-self:center;margin-top:1cqw}
 
 <main id="main">
   <div class="sheet" id="sheet">
-    <div class="copy">
+    <div class="copy" id="copy">
       <!-- the film -->
       <section class="film" id="film">
         <div class="blk in">
@@ -353,24 +251,21 @@ form .btn{align-self:center;margin-top:1cqw}
           </div>
         </div>
       </section>
-      <svg class="div" data-div viewBox="0 0 300 70" aria-hidden="true"></svg>
+      <img class="orn" src="assets/ornament.png" alt="" aria-hidden="true">
 
       <!-- the invitation -->
       <section class="invitation" id="invite">
-        <div class="blk">
+        <div class="blk wide">
           <p class="bismillah" lang="ar">بسم الله الرحمن الرحيم</p>
           <p class="ayah" lang="ar"><span class="br">﴿</span> وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ <span class="br">﴾</span></p>
         </div>
-        <div class="blk">
-          <div class="rule"><i></i></div>
+        <div class="blk" style="margin-top:3cqw">
           <p class="caps">Together with<br>our families</p>
           <div class="couple"><span class="big">Ahmed</span><span class="script">&amp;</span><span class="big">Heba</span></div>
-          <div class="rule"><i></i></div>
           <p class="caps sm">We joyfully invite you<br>to celebrate our wedding</p>
         </div>
-        <div class="blk kids"><img src="assets/kids.jpg" alt="Ahmed and Heba as children, dressed as a little groom and bride" loading="lazy"></div>
       </section>
-      <svg class="div" data-div viewBox="0 0 300 70" aria-hidden="true"></svg>
+      <img class="orn" src="assets/ornament.png" alt="" aria-hidden="true">
 
       <!-- save the date -->
       <section class="date" id="date">
@@ -378,11 +273,9 @@ form .btn{align-self:center;margin-top:1cqw}
           <p class="caps">Save the date</p>
           <div class="big day">14</div>
           <div class="script month">January</div>
-          <div class="rule"><i></i></div>
-          <p class="caps">Thursday<br>14 January 2027<br>at 6:30 in the evening</p>
+          <p class="caps" style="margin-top:2.5cqw">Thursday<br>14 January 2027<br>at 6:30 in the evening</p>
         </div>
         <div class="blk">
-          <div class="rule"><i></i></div>
           <div class="count" id="count" role="timer" aria-label="Countdown to the wedding">
             <div><b id="cd-d">0</b><span>Days</span></div>
             <div><b id="cd-h">00</b><span>Hours</span></div>
@@ -392,7 +285,7 @@ form .btn{align-self:center;margin-top:1cqw}
           <p class="script done-msg" id="done" hidden>Today is the day</p>
         </div>
       </section>
-      <svg class="div" data-div viewBox="0 0 300 70" aria-hidden="true"></svg>
+      <img class="orn" src="assets/ornament.png" alt="" aria-hidden="true">
 
       <!-- venue -->
       <section class="venue" id="venue">
@@ -400,14 +293,13 @@ form .btn{align-self:center;margin-top:1cqw}
           <p class="caps">The celebration at</p>
           <div class="big place">Police Club</div>
           <div class="script">Dar El-Diafa</div>
-          <div class="rule"><i></i></div>
-          <p class="caps">Aldora Hall<br>Nasr City, Cairo</p>
+          <p class="caps" style="margin-top:2.5cqw">Aldora Hall<br>Nasr City, Cairo</p>
           <a class="btn" href="https://maps.app.goo.gl/hU7EDg5MBrXaZzvB7" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
             Open in Google Maps</a>
         </div>
       </section>
-      <svg class="div" data-div viewBox="0 0 300 70" aria-hidden="true"></svg>
+      <img class="orn" src="assets/ornament.png" alt="" aria-hidden="true">
 
       <!-- rsvp -->
       <section class="reply" id="rsvp">
@@ -429,15 +321,14 @@ form .btn{align-self:center;margin-top:1cqw}
             <button class="btn" type="submit" id="rv-send">Send reply</button>
           </form>
           <p class="thanks" id="rv-ok" hidden></p>
-          <div class="rule"><i></i></div>
-          <p class="caps sm">Sweet dreams<br>to your little ones</p>
+          <p class="caps sm" style="margin-top:3cqw">Sweet dreams<br>to your little ones</p>
           <p class="presence">Your presence would make our day even more special</p>
         </div>
       </section>
 
       <!-- wishes -->
       <section class="wish" id="wishes" hidden>
-        <svg class="div" data-div viewBox="0 0 300 70" aria-hidden="true"></svg>
+        <img class="orn" src="assets/ornament.png" alt="" aria-hidden="true">
         <div class="blk">
           <div class="script">With love</div>
           <p class="caps">Wishes for the couple</p>
@@ -466,231 +357,62 @@ const WEDDING = {
   sheetUrl: '',
 };
 const $ = s => document.querySelector(s);
-const f1 = n => Math.round(n * 10) / 10;
 
-/* seeded random, so every card is drawn the same way on every visit */
-function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const use = (id, x, y, s = 1, r = 0) => `<use href="#${id}" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(r)}) scale(${s.toFixed(3)})"/>`;
-
-/* Catmull-Rom through points → dense samples */
-function spline(P, n = 22) {
-  const out = [];
-  for (let i = 0; i < P.length - 1; i++) {
-    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || P[i + 1];
-    for (let k = 0; k < n; k++) {
-      const t = k / n, t2 = t * t, t3 = t2 * t;
-      out.push([0, 1].map(j => .5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3)));
-    }
+/* the card is painted once into a bitmap as tall as the page: its top, then its middle mirrored up and down as often as
+   needed, then its bottom with the children. The copy's bottom padding is stretched so the bottom always meets the middle
+   on the same row of paint. */
+const sheet = $('#sheet'), copy = $('#copy');
+const pieces = {}; let piecesReady;
+const loadPiece = n => new Promise(r => { const i = new Image(); i.onload = () => { pieces[n] = i; r(); }; i.src = `assets/card-${n}.jpg`; });
+piecesReady = Promise.all(['top', 'mid', 'bottom'].map(loadPiece));
+let lastKey = '', sheetUrl = '';
+function fitSheet() {
+  const w = sheet.clientWidth; if (!w) return;
+  copy.style.setProperty('--pb', '0px');
+  const inner = copy.offsetHeight - w * .258;
+  const cycle = w * 1.176, want = w * .588;
+  const extra = ((want - inner) % cycle + cycle) % cycle;
+  copy.style.setProperty('--pb', (extra + w * .554) + 'px');
+  piecesReady.then(() => paintSheet(w, copy.offsetHeight));
+}
+function paintSheet(w, h) {
+  const key = w + 'x' + h; if (key === lastKey) return; lastKey = key;
+  const s = Math.min(2.2, devicePixelRatio || 1, 16000 / h);
+  const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+  const g = c.getContext('2d'), W = c.width, k = W / 1000;
+  const top = pieces.top, mid = pieces.mid, bot = pieces.bottom;
+  const th = 258 * k, mh = 588 * k, bh = 554 * k;
+  g.drawImage(top, 0, 0, W, th);
+  let y = th, flip = false;
+  const endMid = c.height - bh;
+  while (y < endMid - .5) {
+    const hh = Math.min(mh, endMid - y);
+    if (!flip) g.drawImage(mid, 0, 0, 1000, hh / k, 0, y, W, hh);
+    else { g.save(); g.translate(0, y + hh); g.scale(1, -1); g.drawImage(mid, 0, 588 - hh / k, 1000, hh / k, 0, 0, W, hh); g.restore(); }
+    y += hh; flip = !flip;
   }
-  out.push(P[P.length - 1]);
-  return out;
+  g.drawImage(bot, 0, endMid, W, bh);
+  c.toBlob(b => { if (sheetUrl) URL.revokeObjectURL(sheetUrl); sheetUrl = URL.createObjectURL(b); sheet.style.backgroundImage = `url(${sheetUrl})`; }, 'image/jpeg', .9);
 }
+new ResizeObserver(fitSheet).observe(copy);
+addEventListener('load', fitSheet); fitSheet();
+document.fonts && document.fonts.ready.then(fitSheet);
 
-/* a satin ribbon: soft twists, a light sheen along one edge and a shaded other edge */
-function ribbon(P, w, { period = 260, phase = 0, taper = true, alpha = 1, front = '#E4A0B4', backC = '#D18BA1', shine = '#FBE1E8', shade = '#B8647F', edge = '#B0627C' } = {}) {
-  const S = spline(P, 26), L = [0];
-  for (let i = 1; i < S.length; i++) L.push(L[i - 1] + Math.hypot(S[i][0] - S[i - 1][0], S[i][1] - S[i - 1][1]));
-  const tot = L[L.length - 1];
-  const pts = S.map((p, i) => {
-    const a = S[Math.max(0, i - 1)], b = S[Math.min(S.length - 1, i + 1)];
-    let tx = b[0] - a[0], ty = b[1] - a[1]; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
-    const c = Math.cos(L[i] / period * Math.PI + phase);
-    let hw = w / 2 * (.42 + .58 * Math.abs(c));
-    if (taper) { const u = L[i] / tot; if (u > .94) hw *= Math.max(.5, 1 - (u - .94) * 8); }
-    return { x: p[0], y: p[1], nx: -ty, ny: tx, hw, side: c >= 0 ? 1 : -1 };
-  });
-  const strip = (seg, a, b) => {
-    const l = seg.map(q => `${f1(q.x + q.nx * q.hw * a)},${f1(q.y + q.ny * q.hw * a)}`), r = seg.map(q => `${f1(q.x + q.nx * q.hw * b)},${f1(q.y + q.ny * q.hw * b)}`).reverse();
-    return `M${l.join('L')}L${r.join('L')}Z`;
-  };
-  let svg = '', seg = [pts[0]];
-  const flush = () => {
-    if (seg.length < 2) return;
-    const fr = seg[1].side > 0, sgn = fr ? 1 : -1;
-    svg += `<path d="${strip(seg, 1, -1)}" fill="${fr ? front : backC}" stroke="${edge}" stroke-width=".8" stroke-opacity=".5" opacity="${alpha}"/>`;
-    svg += `<path d="${strip(seg, .2 * sgn, .62 * sgn)}" fill="${shine}" opacity="${(fr ? .6 : .3) * alpha}"/>`;
-    svg += `<path d="${strip(seg, -.55 * sgn, -1 * sgn)}" fill="${shade}" opacity="${.32 * alpha}"/>`;
-  };
-  for (let i = 1; i < pts.length; i++) { seg.push(pts[i]); if (pts[i].side !== pts[i - 1].side) { flush(); seg = [pts[i]]; } }
-  flush();
-  return svg;
-}
-
-/* the sage frame band: a rounded rectangle whose two edges wander like a brush stroke */
-function band(W, H, inset, bw, R) {
-  const x0 = inset, y0 = inset, x1 = W - inset, y1 = H - inset, r = 30, step = 5, per = [];
-  const sides = [[x0 + r, y0, x1 - r, y0], [x1, y0 + r, x1, y1 - r], [x1 - r, y1, x0 + r, y1], [x0, y1 - r, x0, y0 + r]];
-  const corners = [[x1 - r, y0 + r, -90], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180]];
-  sides.forEach((s, i) => {
-    const len = Math.hypot(s[2] - s[0], s[3] - s[1]), n = Math.max(2, Math.round(len / step));
-    const nx = -(s[3] - s[1]) / len, ny = (s[2] - s[0]) / len; // outward normal of a clockwise path
-    for (let k = 0; k < n; k++) per.push([s[0] + (s[2] - s[0]) * k / n, s[1] + (s[3] - s[1]) * k / n, -nx, -ny]);
-    const [cx, cy, a0] = corners[i];
-    for (let k = 0; k < 8; k++) { const a = (a0 + k * 90 / 8) * Math.PI / 180; per.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, Math.cos(a), Math.sin(a)]); }
-  });
-  const ph = Array.from({ length: 6 }, () => R() * 6.28);
-  const wob = (s, k) => Math.sin(s * .07 + ph[k]) * .55 + Math.sin(s * .16 + ph[k + 1]) * .22 + Math.sin(s * .03 + ph[k + 2]) * .45;
-  let acc = 0; const outer = [], inner = [], mid = [];
-  per.forEach((p, i) => {
-    if (i) acc += Math.hypot(p[0] - per[i - 1][0], p[1] - per[i - 1][1]);
-    const o = bw / 2 + wob(acc, 0) * 5.2, n = bw / 2 + wob(acc + 999, 3) * 5.2, m = wob(acc + 50, 1) * 4;
-    outer.push([p[0] + p[2] * o, p[1] + p[3] * o]); inner.push([p[0] - p[2] * n, p[1] - p[3] * n]);
-    mid.push([p[0] + p[2] * m, p[1] + p[3] * m, p[2], p[3], acc]);
-  });
-  const poly = a => 'M' + a.map(q => `${f1(q[0])},${f1(q[1])}`).join('L') + 'Z';
-  return { outer: poly(outer), inner: poly(inner), mid };
-}
-
-/* the frame for a W×H sheet; returns [back layer, front layer]. Flowers are spaced by distance, so any height works */
-function frameArt(W, H, seed, opt = {}) {
-  const R = rng(seed), inset = 20, bw = 32, cid = 'bc' + seed + '_' + Math.round(H), icid = 'ic' + seed + '_' + Math.round(H);
-  const B = band(W, H, inset + bw / 2, bw, R);
-  const ring = `${B.outer} ${B.inner}`;
-  const lb = [W * .27, 58], rb = [W * .73, 76], xi = inset + bw;
-  // the satin tails weave in and out of the band: drawn once under it, then again over it clipped to the inside
-  let tails = '';
-  if (opt.tails !== false) {
-    const tl = Math.min(H * .6, 640);
-    const weave = (x0, y0, dir) => { const P = [[x0, y0]]; for (let k = 1; k <= 6; k++) { const y = y0 + tl * k / 6, inside = k % 2 === 1; P.push([inside ? (dir > 0 ? xi + 14 : W - xi - 14) : (dir > 0 ? 7 : W - 7), y + (R() - .5) * 20]); } return P; };
-    tails += ribbon([[lb[0] - 4, lb[1] + 6], [W * .2, lb[1] + 26], ...weave(xi + 12, 150, 1)], 16, { period: 420, phase: .6 });
-    tails += ribbon([[rb[0] + 4, rb[1] + 6], [W * .8, rb[1] + 26], ...weave(W - xi - 12, 170, -1)], 16, { period: 420, phase: 2 });
-  }
-  let back = `<defs><clipPath id="${cid}"><path d="${ring}" clip-rule="evenodd"/></clipPath><clipPath id="${icid}"><path d="${B.inner}"/></clipPath></defs><g filter="url(#wc)">`;
-  back += tails;
-  // the band: a pale sage wash that pools darker towards both edges, then a fine olive line on each edge
-  back += `<path d="${ring}" fill-rule="evenodd" fill="#BEC38C"/>`;
-  back += `<g clip-path="url(#${cid})" fill="none"><path d="${B.outer}" stroke="#97A063" stroke-width="13" opacity=".5"/><path d="${B.inner}" stroke="#97A063" stroke-width="10" opacity=".4"/>
-    <path d="${B.outer}" stroke="#737F46" stroke-width="4" opacity=".4"/><path d="${B.inner}" stroke="#737F46" stroke-width="3" opacity=".35"/></g>`;
-  back += `<path d="${B.outer}" fill="none" stroke="#5A652F" stroke-width="1.3" opacity=".8"/><path d="${B.inner}" fill="none" stroke="#5A652F" stroke-width="1.1" opacity=".75"/>`;
-  // a vine along the band with small leaves and little cream flowers
-  const M = B.mid;
-  back += `<path d="M${M.map(q => `${f1(q[0])},${f1(q[1])}`).join('L')}Z" fill="none" stroke="#687439" stroke-width=".9" opacity=".7"/>`;
-  let nextLeaf = 0, nextFlower = 16, flip = 1;
-  M.forEach(q => {
-    if (q[4] >= nextLeaf) {
-      const a = Math.atan2(q[3], q[2]) * 180 / Math.PI;
-      back += use(R() < .5 ? 'leaf' : 'leafL', q[0], q[1], .26 + R() * .08, a + 90 + flip * 50 + (R() - .5) * 18);
-      flip = -flip; nextLeaf = q[4] + 12 + R() * 6;
-    }
-    if (q[4] >= nextFlower) { back += use('fCream', q[0] + (R() - .5) * 6, q[1] + (R() - .5) * 6, .82 + R() * .2, R() * 72); nextFlower = q[4] + 44 + R() * 26; }
-  });
-  back += `<g clip-path="url(#${icid})">${tails}</g>`;
-  // stems with flowers down both sides, with room between them as on the card
-  const xl = inset + bw / 2, xr = W - inset - bw / 2;
-  const cycle = [['fBurg', 12, .86], ['bud', 8, 1], ['fPink', 12, .58], ['fCream', 4, 1], ['fBurg', 12, .78], ['leaf', 6, 1], ['fPink', 10, .52], ['bud', 10, .95]];
-  for (const side of ['L', 'R']) {
-    const bx = side === 'L' ? xl : xr, dir = side === 'L' ? 1 : -1;
-    const stem = [[bx, inset + 36]];
-    for (let y = 100; y < H - 60; y += 70) stem.push([bx + dir * (7 + Math.sin(y / 60 + seed) * 6), y]);
-    stem.push([bx, H - inset - 36]);
-    back += `<path d="M${spline(stem, 8).map(p => `${f1(p[0])},${f1(p[1])}`).join('L')}" fill="none" stroke="#7E8540" stroke-width="2" opacity=".85"/>`;
-    const gap = 150; let i = side === 'L' ? 0 : 4;
-    for (let y = 140 + (side === 'L' ? 0 : 75); y < H - 110; y += gap, i++) {
-      const [id, dx, sc] = cycle[i % cycle.length], x = bx + dir * dx;
-      if (id === 'fBurg' || id === 'fPink') {
-        const n = id === 'fBurg' ? 6 : 4;
-        for (let k = 0; k < n; k++) back += use(k % 2 ? 'leafL' : 'leaf', x, y, (id === 'fBurg' ? .78 : .6) + R() * .28, k * (360 / n) + R() * 30);
-        back += use(id, x, y, sc, R() * 60);
-      } else if (id === 'bud') back += use('leaf', x, y + 4, .5, dir * 60) + use('bud', x, y, sc, dir * 25 + (R() - .5) * 20);
-      else if (id === 'leaf') back += use('leaf', x, y, .7, dir * 50) + use('leafL', x, y + 10, .6, dir * 95);
-      else back += use(id, x, y, sc, R() * 72);
-    }
-  }
-  back += `</g>`;
-  // the top swag with its two bows, and the ribbon along the bottom, lie over everything
-  let front = '';
-  if (opt.swag !== false) front += ribbon([lb, [W * .38, lb[1] - 14], [W * .5, lb[1] - 8], [W * .62, rb[1] - 16], rb], 15, { period: 300, phase: .3, taper: false });
-  if (opt.bottom !== false) front += ribbon([[W * .09, H - 58], [W * .28, H - 30], [W * .5, H - 38], [W * .72, H - 28], [W * .91, H - 62]], 17, { period: 320, phase: .9, taper: false });
-  front += use('bow', lb[0], lb[1], .8, -7) + use('bow', rb[0], rb[1], .74, 8);
-  return [back, `<g filter="url(#wc)">${front}</g>`];
-}
-
-/* a small ribbon divider between the sections */
-function dividerSVG() {
-  return `<g>${ribbon([[18, 38], [80, 30], [150, 36], [220, 30], [282, 38]], 9, { period: 400, phase: .2, taper: false })}${use('bow', 150, 34, .42, 0)}${use('fCream', 22, 38, .8, 10)}${use('fCream', 278, 38, .8, 40)}</g>`;
-}
-
-/* the envelope lining: the same flowers as a repeating print on cream */
-function liningSVG(id) {
-  let tile = `<rect width="160" height="160" fill="#F2EADA"/>`;
-  const vine = (y, d) => `<path d="M-10 ${y}C40 ${y - d} 80 ${y + d} 170 ${y}" stroke="#8A8540" stroke-width="1.4" fill="none"/>`;
-  tile += vine(40, 18) + vine(120, -18);
-  [[20, 34, 'leaf', 70], [60, 30, 'leafL', -60], [104, 46, 'leaf', 120], [140, 36, 'leafL', 40], [30, 126, 'leafL', -110], [86, 118, 'leaf', 60], [130, 128, 'leaf', -70]]
-    .forEach(([x, y, l, r]) => tile += use(l, x, y, .5, r));
-  tile += use('fBurg', 42, 42, .42, 20) + use('fPink', 118, 112, .34, 10) + use('fBurg', 150, 150, .22, 60) + use('fCream', 92, 30, .9) + use('fCream', 18, 108, .8) + use('fCream', 74, 140, .85) + use('bud', 132, 44, .7, 30);
-  return `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice"><defs><pattern id="${id}" width="160" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><g filter="url(#wc)">${tile}</g></pattern></defs><rect width="320" height="220" fill="url(#${id})"/></svg>`;
-}
-document.querySelectorAll('[data-lining]').forEach((el, i) => el.insertAdjacentHTML('afterbegin', liningSVG('lin' + i)));
-
-/* the drawing kit as a string, so a standalone SVG can carry its own defs */
-const KIT = document.querySelector('body > svg defs').outerHTML;
-/* paint a drawing once into a bitmap and hand back an <img>; the watercolour filter then costs nothing while scrolling */
-function raster(inner, W, H, cls) {
-  const img = document.createElement('img'); img.className = 'art ' + cls; img.alt = ''; img.setAttribute('aria-hidden', 'true');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}">${KIT}${inner}</svg>`;
-  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-  const src = new Image();
-  src.onload = () => {
-    const scale = Math.min(2, devicePixelRatio || 1, 8000 / H);
-    const c = document.createElement('canvas'); c.width = Math.round(W * scale); c.height = Math.round(H * scale);
-    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
-    c.toBlob(b => { img.src = URL.createObjectURL(b); URL.revokeObjectURL(url); }, 'image/png');
-  };
-  src.src = url;
-  return img;
-}
+/* leaf shadows across the table */
 (() => {
-  const mini = document.querySelector('[data-card=mini]');
-  const [b, f] = frameArt(600, 800, 3, { tails: false });
-  mini.prepend(raster(b, 600, 800, 'back')); mini.append(raster(f, 600, 800, 'front'));
-})();
-document.querySelectorAll('[data-div]').forEach(d => d.innerHTML = dividerSVG());
-const sheet = $('#sheet');
-let sheetH = 0;
-function paintSheet() {
-  const w = sheet.clientWidth, h = sheet.clientHeight; if (!w || !h) return;
-  const H = Math.round(600 * h / w); if (Math.abs(H - sheetH) < 4) return; sheetH = H;
-  sheet.querySelectorAll(':scope > .art').forEach(a => a.remove());
-  const [b, f] = frameArt(600, H, 5);
-  sheet.prepend(raster(b, 600, H, 'back')); sheet.append(raster(f, 600, H, 'front'));
-}
-paintSheet();
-let raf = 0;
-new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paintSheet); }).observe(sheet.querySelector('.copy'));
-document.fonts && document.fonts.ready.then(paintSheet);
-
-/* a hellebore sprig laid on the table */
-function sprig(seed) {
-  let g = `<path d="M100 255C96 200 92 150 98 100C102 70 112 50 120 34" stroke="#6E7A3B" stroke-width="3" fill="none"/>
-    <path d="M98 150C80 130 62 120 44 118M97 190C118 172 138 166 158 166" stroke="#6E7A3B" stroke-width="2.2" fill="none"/>`;
-  g += use('leaf', 98, 210, 1.1, -38) + use('leafL', 99, 175, 1, 42) + use('leaf', 97, 130, .9, -60) + use('leafL', 70, 124, .7, -100);
-  g += use('fPink', 120, 40, .62, 18 + seed) + use('fPink', 44, 116, .48, -20) + use('fPink', 158, 166, .42, 40) + use('bud', 134, 22, 1, 30);
-  return `<g filter="url(#wc)">${g}</g>`;
-}
-document.querySelectorAll('[data-sprig]').forEach(s => s.innerHTML = sprig(+s.dataset.sprig));
-/* silk chiffon ribbon */
-const silk = (P, w) => `<g filter="url(#wc)">${ribbon(P, w, { period: 250, phase: .4, taper: false, alpha: .8, front: '#E3B3BC', backC: '#CF97A3', shine: '#F6DCE1', edge: '#C48A96' })}</g>`;
-document.querySelectorAll('[data-silk]').forEach(s => s.innerHTML = silk([[0, 60], [80, 110], [160, 80], [240, 150], [320, 120]], 46));
-
-/* the intro table: sprigs, a silk ribbon and leaf shadows */
-$('#introProps').innerHTML = `
-  <svg style="position:absolute;left:-8%;bottom:-2%;width:min(46vw,260px);transform:rotate(-18deg)" viewBox="0 0 200 260">${sprig(21)}</svg>
-  <svg style="position:absolute;right:-12%;top:-4%;width:min(50vw,280px);transform:rotate(150deg)" viewBox="0 0 200 260">${sprig(23)}</svg>
-  <svg style="position:absolute;left:-10%;bottom:5%;width:120%;height:min(150px,18vh)" viewBox="0 0 320 120" preserveAspectRatio="none">${silk([[0, 40], [70, 80], [150, 50], [230, 96], [320, 60]], 34)}</svg>`;
-(() => {
-  let g = ''; const R = rng(4);
+  let g = '', seed = 4;
+  const R = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   for (let i = 0; i < 26; i++) {
     const x = 260 + R() * 340, y = R() * 300, s = 1.2 + R() * 1.6, r = 140 + R() * 90;
-    g += `<path transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(r)}) scale(${s.toFixed(2)})" d="M0 0C9-12 13-34 0-60C-13-34-9-12 0 0Z"/>`;
+    g += `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${s.toFixed(2)})" d="M0 0C9-12 13-34 0-60C-13-34-9-12 0 0Z"/>`;
   }
   g += `<path d="M600 0C520 120 470 200 420 320" stroke="#4a4a2a" stroke-width="6" fill="none"/><path d="M600 60C540 140 520 240 520 340" stroke="#4a4a2a" stroke-width="4" fill="none"/>`;
   $('#leafShadows').innerHTML = g;
 })();
 
-/* ═════════ envelope → film ═════════ */
-const intro = $('#intro'), v = $('#v'), body = document.body;
+/* ═════════ envelope → the card ═════════ */
+const intro = $('#intro'), v = $('#v'), body = document.body, mini = $('#mini');
 let opened = false, finished = false, filmStarted = false;
-// the film's first frame, so the screen is never empty before it plays
 const onFirstFrame = () => {
   try { const c = document.createElement('canvas'); c.width = 848; c.height = 480; c.getContext('2d').drawImage(v, 0, 0, 848, 480); $('#first').src = c.toDataURL('image/jpeg', .82); } catch (e) {}
 };
@@ -709,21 +431,23 @@ $('#snd').addEventListener('click', () => { v.muted = false; v.play(); $('#snd')
 
 function finish() {
   if (finished) return; finished = true;
-  intro.classList.add('s3');
   body.classList.remove('locked');
   window.scrollTo(0, 0);
-  setTimeout(() => { intro.classList.add('done'); startFilm(); }, 650);
-  setTimeout(() => intro.remove(), 1700);
+  // the little card grows into the sheet at the top of the page
+  const a = mini.getBoundingClientRect(), b = sheet.getBoundingClientRect();
+  intro.classList.add('s3');
+  mini.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width})`;
+  setTimeout(() => { intro.classList.add('done'); startFilm(); }, 750);
+  setTimeout(() => intro.remove(), 1600);
 }
 function openInvite() {
   if (opened) return; opened = true;
-  // unlock sound inside the tap, then hold the film until the envelope is open
   v.muted = false;
   const p = v.play();
   if (p && p.then) p.then(() => { if (!filmStarted) { v.pause(); v.currentTime = 0; } }).catch(() => {});
   intro.classList.add('s1');
   setTimeout(() => intro.classList.add('s2'), 900);
-  setTimeout(finish, 2650);
+  setTimeout(finish, 2500);
 }
 $('#seal').addEventListener('click', e => { e.stopPropagation(); openInvite(); });
 $('#skip').addEventListener('click', e => { e.stopPropagation(); openInvite(); finish(); });
