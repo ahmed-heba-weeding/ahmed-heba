@@ -44,16 +44,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* window light and leaf shadows falling across the table, as in the photograph */
 .shade{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.shade svg{position:absolute;right:-12%;top:-10%;width:min(110vw,900px);height:auto;opacity:.16;filter:blur(7px);mix-blend-mode:multiply;
-  transform-origin:80% 0;animation:sway 14s ease-in-out infinite alternate}
-@keyframes sway{to{transform:rotate(2.2deg) translateX(-10px)}}
+.shade svg{position:absolute;right:-12%;top:-10%;width:min(110vw,900px);height:auto;opacity:.13;filter:blur(6px)}
 .shade::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 85% 5%,rgba(255,250,238,.45),transparent 70%)}
 
 /* ═════════ the card (one artwork shared by every section) ═════════ */
 .card{position:relative;width:100%;container-type:inline-size;background:var(--paper);
   box-shadow:0 1px 1px rgba(80,60,40,.08),0 14px 22px -12px rgba(70,50,30,.35),0 40px 60px -30px rgba(70,50,30,.35)}
-.card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--grain),radial-gradient(130% 90% at 30% 10%,rgba(255,255,255,.35),transparent 60%);mix-blend-mode:multiply}
-.card > .art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--grain),radial-gradient(130% 90% at 30% 10%,rgba(255,255,255,.35),transparent 60%)}
+.card > .art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 .card > .art.back{z-index:2}
 .card > .art.front{z-index:4}
 .card > .copy{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -119,8 +117,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 main{position:relative;z-index:1}
 .sheet{position:relative;width:min(100vw,580px);margin:0 auto;container-type:inline-size;background:var(--paper);
   box-shadow:0 1px 1px rgba(80,60,40,.08),0 24px 40px -20px rgba(70,50,30,.4)}
-.sheet::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--grain),radial-gradient(120% 40% at 30% 0%,rgba(255,255,255,.4),transparent 70%);mix-blend-mode:multiply}
-.sheet > .art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sheet::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--grain),radial-gradient(120% 40% at 30% 0%,rgba(255,255,255,.4),transparent 70%)}
+.sheet > .art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 .sheet > .art.back{z-index:2}
 .sheet > .art.front{z-index:4}
 .sheet > .copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:16cqw 15.5cqw 14cqw}
@@ -609,7 +607,7 @@ function frameArt(W, H, seed, opt = {}) {
 
 /* a small ribbon divider between the sections */
 function dividerSVG() {
-  return `<g filter="url(#wc)">${ribbon([[18, 38], [80, 30], [150, 36], [220, 30], [282, 38]], 9, { period: 400, phase: .2, taper: false })}${use('bow', 150, 34, .42, 0)}${use('fCream', 22, 38, .8, 10)}${use('fCream', 278, 38, .8, 40)}</g>`;
+  return `<g>${ribbon([[18, 38], [80, 30], [150, 36], [220, 30], [282, 38]], 9, { period: 400, phase: .2, taper: false })}${use('bow', 150, 34, .42, 0)}${use('fCream', 22, 38, .8, 10)}${use('fCream', 278, 38, .8, 40)}</g>`;
 }
 
 /* the envelope lining: the same flowers as a repeating print on cream */
@@ -624,23 +622,37 @@ function liningSVG(id) {
 }
 document.querySelectorAll('[data-lining]').forEach((el, i) => el.insertAdjacentHTML('afterbegin', liningSVG('lin' + i)));
 
-/* paint the little card in the envelope, the dividers and the sheet (the sheet again whenever its height changes) */
+/* the drawing kit as a string, so a standalone SVG can carry its own defs */
+const KIT = document.querySelector('body > svg defs').outerHTML;
+/* paint a drawing once into a bitmap and hand back an <img>; the watercolour filter then costs nothing while scrolling */
+function raster(inner, W, H, cls) {
+  const img = document.createElement('img'); img.className = 'art ' + cls; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}">${KIT}${inner}</svg>`;
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  const src = new Image();
+  src.onload = () => {
+    const scale = Math.min(2, devicePixelRatio || 1, 8000 / H);
+    const c = document.createElement('canvas'); c.width = Math.round(W * scale); c.height = Math.round(H * scale);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    c.toBlob(b => { img.src = URL.createObjectURL(b); URL.revokeObjectURL(url); }, 'image/png');
+  };
+  src.src = url;
+  return img;
+}
 (() => {
   const mini = document.querySelector('[data-card=mini]');
   const [b, f] = frameArt(600, 800, 3, { tails: false });
-  mini.insertAdjacentHTML('afterbegin', `<svg class="art back" viewBox="0 0 600 800" preserveAspectRatio="none" aria-hidden="true">${b}</svg>`);
-  mini.insertAdjacentHTML('beforeend', `<svg class="art front" viewBox="0 0 600 800" preserveAspectRatio="none" aria-hidden="true">${f}</svg>`);
+  mini.prepend(raster(b, 600, 800, 'back')); mini.append(raster(f, 600, 800, 'front'));
 })();
 document.querySelectorAll('[data-div]').forEach(d => d.innerHTML = dividerSVG());
 const sheet = $('#sheet');
 let sheetH = 0;
 function paintSheet() {
   const w = sheet.clientWidth, h = sheet.clientHeight; if (!w || !h) return;
-  const H = Math.round(600 * h / w); if (H === sheetH) return; sheetH = H;
+  const H = Math.round(600 * h / w); if (Math.abs(H - sheetH) < 4) return; sheetH = H;
   sheet.querySelectorAll(':scope > .art').forEach(a => a.remove());
   const [b, f] = frameArt(600, H, 5);
-  sheet.insertAdjacentHTML('afterbegin', `<svg class="art back" viewBox="0 0 600 ${H}" preserveAspectRatio="none" aria-hidden="true">${b}</svg>`);
-  sheet.insertAdjacentHTML('beforeend', `<svg class="art front" viewBox="0 0 600 ${H}" preserveAspectRatio="none" aria-hidden="true">${f}</svg>`);
+  sheet.prepend(raster(b, 600, H, 'back')); sheet.append(raster(f, 600, H, 'front'));
 }
 paintSheet();
 let raf = 0;
