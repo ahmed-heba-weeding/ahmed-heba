@@ -18,7 +18,7 @@
 <link rel="icon" href="assets/ah-wine.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{
   --wine:#8A1F4B;
@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card > .copy{position:absolute;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center}
 
 /* card typography, all in container units so a card reads the same at any size */
-.caps{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.2em;font-size:4cqw;line-height:1.45;color:var(--ink)}
+.caps{font-family:'Cormorant SC',var(--serif);font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:3.9cqw;line-height:1.5;color:var(--ink)}
 .caps.sm{font-size:3.3cqw;letter-spacing:.22em}
 .big{font-family:var(--serif);font-weight:300;color:var(--wine);line-height:.95;letter-spacing:.01em;font-variant-numeric:lining-nums}
 .script{font-family:var(--script);color:var(--wine);font-weight:400;line-height:1.1}
@@ -81,33 +81,37 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes breathe{50%{opacity:.35}}
 .intro.s1 .tap{opacity:0;animation:none}
 
-.env{position:relative;width:min(84vw,430px);aspect-ratio:1.38;perspective:1600px;animation:envIn 1.1s cubic-bezier(.2,.8,.2,1) both .1s;
-  transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
-@keyframes envIn{from{opacity:0;transform:translateY(24px) rotate(-1deg)}to{opacity:1;transform:none}}
-.env .eback{position:absolute;inset:0;border-radius:4px;background:#7D8550;box-shadow:0 26px 40px -22px rgba(55,45,20,.7),0 6px 10px -6px rgba(55,45,20,.4)}
+.env{position:relative;width:min(86vw,440px);aspect-ratio:1.42;animation:envIn 1.1s cubic-bezier(.2,.8,.2,1) both .1s;
+  transform:rotateX(6deg);transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+.stage{perspective:1400px}
+@keyframes envIn{from{opacity:0;transform:translateY(24px) rotateX(6deg)}to{opacity:1;transform:rotateX(6deg)}}
+.env .eback{position:absolute;inset:0;border-radius:5px;background:var(--grain),linear-gradient(170deg,#6E7842,#5E6837);
+  box-shadow:0 30px 44px -22px rgba(50,40,15,.75),0 10px 16px -8px rgba(50,40,15,.45)}
 .env .lining{position:absolute;inset:3.5% 3.5% 0;overflow:hidden;border-radius:2px}
 .env .lining svg{display:block;width:100%;height:100%}
 .env .slot{position:absolute;left:8%;right:8%;top:7%;bottom:3px;clip-path:inset(-400% -20% 0 -20%);z-index:2}
 .env .slot .card{position:absolute;left:0;right:0;top:0;transition:transform 1.15s cubic-bezier(.3,.7,.2,1)}
-.env .efront{position:absolute;inset:0;z-index:3;border-radius:4px;pointer-events:none;
-  background:var(--grain),linear-gradient(172deg,#8A925B 0%,#7B834C 60%,#727a44 100%);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
-.env .efront::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(to top right,transparent calc(50% - 1px),rgba(40,40,15,.28) 50%,transparent calc(50% + 1.5px)) left bottom/50% 100% no-repeat,
-  linear-gradient(to top left,transparent calc(50% - 1px),rgba(40,40,15,.28) 50%,transparent calc(50% + 1.5px)) right bottom/50% 100% no-repeat}
+.env .efront{position:absolute;inset:0;z-index:3;pointer-events:none}
+.env .efront > div{position:absolute;inset:0;background-image:var(--grain)}
+.env .fl{clip-path:polygon(0 0,50% 52%,0 100%);background-color:#7A8551;background-image:var(--grain),linear-gradient(100deg,#86915A,#717C47)}
+.env .fr{clip-path:polygon(100% 0,50% 52%,100% 100%);background-color:#727D48;background-image:var(--grain),linear-gradient(260deg,#7E8954,#687240)}
+.env .fb{clip-path:polygon(0 100%,50% 44%,100% 100%);background-color:#78834F;background-image:var(--grain),linear-gradient(180deg,#828D58 0%,#747F4B 55%,#6B7543 100%);filter:drop-shadow(0 -3px 3px rgba(25,25,8,.28))}
+.env .fb::after,.env .fl::after,.env .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%)}
 .flap{position:absolute;left:0;right:0;top:0;height:56%;z-index:4;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);
-  background:var(--grain),linear-gradient(180deg,#8D955E,#7A824B);transition:transform .42s cubic-bezier(.55,0,.9,.6)}
+  background:var(--grain),linear-gradient(180deg,#8E995F 0%,#7E8951 55%,#6F7A46 100%);filter:drop-shadow(0 4px 4px rgba(25,25,8,.35));transition:transform .42s cubic-bezier(.55,0,.9,.6)}
+.flap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 45%),linear-gradient(90deg,rgba(0,0,0,.08),transparent 18%,transparent 82%,rgba(0,0,0,.1))}
 .flap-open{position:absolute;left:0;right:0;bottom:100%;height:56%;z-index:1;transform-origin:50% 100%;transform:scaleY(0);clip-path:polygon(0 100%,50% 0,100% 100%);
-  background:#7D8550;transition:transform .55s cubic-bezier(.15,.5,.3,1) .4s}
+  background:#6A7440;transition:transform .55s cubic-bezier(.15,.5,.3,1) .4s}
 .flap-open svg{position:absolute;inset:0;width:100%;height:100%;clip-path:polygon(4% 100%,50% 6%,96% 100%)}
-.seal{position:absolute;z-index:6;left:50%;top:56%;width:clamp(78px,22vw,98px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;border-radius:50%;
-  transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .45s ease;filter:drop-shadow(0 5px 5px rgba(60,10,25,.45))}
+.seal{position:absolute;z-index:6;left:50%;top:56%;width:clamp(92px,25vw,114px);aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;border-radius:50%;
+  transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .45s ease;filter:drop-shadow(0 6px 6px rgba(50,8,22,.5))}
 .seal svg{width:100%;height:100%;display:block}
 .seal:focus-visible{outline:2px solid var(--wine);outline-offset:6px}
 .intro.s1 .seal{transform:translate(-50%,-62%) scale(1.12);opacity:0;pointer-events:none}
 .intro.s1 .flap{transform:scaleY(0)}
 .intro.s1 .flap-open{transform:scaleY(1)}
 .intro.s2 .slot .card{transform:translateY(-58%)}
-.intro.s3 .env{transform:translateY(8vh) scale(1.04)}
+.intro.s3 .env{transform:translateY(8vh) scale(1.04) rotateX(0)}
 .skip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8c7c66;background:none;border:0;opacity:0;transition:opacity .4s;pointer-events:none}
 .intro.s1 .skip{opacity:.8;pointer-events:auto}
 
@@ -234,7 +238,7 @@ form .btn{align-self:center;margin-top:1cqw}
       <path id="ringA" d="M0 0C-24-8-34-40-17-55C-9-61 0-56 1-58C3-61 11-61 17-55C33-40 24-8 0 0Z" fill="url(#gBurg)"/>
       <use href="#ringA" transform="rotate(51)"/><use href="#ringA" transform="rotate(103)"/><use href="#ringA" transform="rotate(154)"/>
       <use href="#ringA" transform="rotate(206)"/><use href="#ringA" transform="rotate(257)"/><use href="#ringA" transform="rotate(309)"/>
-      <g opacity=".5" stroke="#D27A9A" stroke-width="1" fill="none">
+      <g opacity=".6" stroke="#E5A2BD" stroke-width="1.6" fill="none" stroke-linecap="round">
         <path d="M-12-50C-6-55 6-55 12-50"/><path d="M36-34C43-28 46-18 45-11"/><path d="M-38-30C-45-22-47-12-45-5"/>
         <path d="M44 22C41 31 34 39 27 42"/><path d="M-27 43C-35 39-41 31-44 23"/><path d="M8 52C2 55-6 55-12 52"/>
       </g>
@@ -287,6 +291,8 @@ form .btn{align-self:center;margin-top:1cqw}
     <!-- wax seal with the couple's monogram -->
     <g id="wax">
       <path d="M50 3C60 2 64 8 72 9C81 11 88 13 91 22C94 30 98 37 97 47C96 57 99 63 94 72C89 80 85 87 76 91C67 95 61 99 50 97C39 98 33 95 25 91C16 87 10 81 7 72C3 63 2 56 3 47C3 38 4 30 9 22C14 14 20 11 29 9C37 7 41 3 50 3Z" fill="url(#gWax)"/>
+      <path d="M14 40C18 24 30 14 46 12" stroke="#D8779E" stroke-width="5" fill="none" opacity=".28" stroke-linecap="round"/>
+      <path d="M86 58C84 72 74 84 60 88" stroke="#3E0820" stroke-width="5" fill="none" opacity=".3" stroke-linecap="round"/>
       <circle cx="50" cy="50" r="33" fill="none" stroke="#5C0E30" stroke-width="2.2" opacity=".55"/>
       <circle cx="50" cy="50" r="30.5" fill="none" stroke="#C25480" stroke-width="1" opacity=".55"/>
       <image href="assets/ah-ivory.png" x="20" y="31" width="60" height="38" opacity=".78"/>
@@ -311,17 +317,17 @@ form .btn{align-self:center;margin-top:1cqw}
       <div class="eback"></div>
       <div class="lining" data-lining></div>
       <div class="slot"><div class="card" data-card="mini" style="aspect-ratio:600/800">
-        <div class="copy" style="padding:22cqw 14cqw 0">
-          <p class="caps sm">Together with our families</p>
+        <div class="copy" style="padding:24cqw 16cqw 0">
+          <p class="caps sm">Together with<br>our families</p>
           <div class="rule"><i></i></div>
-          <div class="big" style="font-size:16cqw;margin-top:2cqw">Ahmed</div>
-          <div class="script" style="font-size:11cqw">&amp;</div>
-          <div class="big" style="font-size:16cqw">Heba</div>
+          <div class="big" style="font-size:15cqw;margin-top:1cqw">Ahmed</div>
+          <div class="script" style="font-size:10cqw">&amp;</div>
+          <div class="big" style="font-size:15cqw">Heba</div>
           <div class="rule"><i></i></div>
-          <p class="caps sm">14 · 01 · 2027</p>
+          <p class="caps sm">We joyfully invite you<br>to celebrate our wedding</p>
         </div>
       </div></div>
-      <div class="efront"></div>
+      <div class="efront"><div class="fl"></div><div class="fr"></div><div class="fb"></div></div>
       <div class="flap"></div><div class="flap-open" data-lining></div>
       <button class="seal" id="seal" aria-label="Open the invitation"><svg viewBox="0 0 100 100"><use href="#wax"/></svg></button>
     </div>
@@ -525,11 +531,11 @@ function band(W, H, inset, bw, R) {
     for (let k = 0; k < 8; k++) { const a = (a0 + k * 90 / 8) * Math.PI / 180; per.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r, Math.cos(a), Math.sin(a)]); }
   });
   const ph = Array.from({ length: 6 }, () => R() * 6.28);
-  const wob = (s, k) => Math.sin(s * .045 + ph[k]) * .5 + Math.sin(s * .11 + ph[k + 1]) * .32 + Math.sin(s * .023 + ph[k + 2]) * .5;
+  const wob = (s, k) => Math.sin(s * .07 + ph[k]) * .55 + Math.sin(s * .16 + ph[k + 1]) * .22 + Math.sin(s * .03 + ph[k + 2]) * .45;
   let acc = 0; const outer = [], inner = [], mid = [];
   per.forEach((p, i) => {
     if (i) acc += Math.hypot(p[0] - per[i - 1][0], p[1] - per[i - 1][1]);
-    const o = bw / 2 + wob(acc, 0) * 3.6, n = bw / 2 + wob(acc + 999, 3) * 3.6, m = wob(acc + 50, 1) * 4;
+    const o = bw / 2 + wob(acc, 0) * 5.2, n = bw / 2 + wob(acc + 999, 3) * 5.2, m = wob(acc + 50, 1) * 4;
     outer.push([p[0] + p[2] * o, p[1] + p[3] * o]); inner.push([p[0] - p[2] * n, p[1] - p[3] * n]);
     mid.push([p[0] + p[2] * m, p[1] + p[3] * m, p[2], p[3], acc]);
   });
@@ -539,15 +545,25 @@ function band(W, H, inset, bw, R) {
 
 /* the frame for a W×H sheet; returns [back layer, front layer]. Flowers are spaced by distance, so any height works */
 function frameArt(W, H, seed, opt = {}) {
-  const R = rng(seed), inset = 20, bw = 28, cid = 'bc' + seed + '_' + Math.round(H);
+  const R = rng(seed), inset = 20, bw = 32, cid = 'bc' + seed + '_' + Math.round(H), icid = 'ic' + seed + '_' + Math.round(H);
   const B = band(W, H, inset + bw / 2, bw, R);
   const ring = `${B.outer} ${B.inner}`;
-  let back = `<defs><clipPath id="${cid}"><path d="${ring}" clip-rule="evenodd"/></clipPath></defs><g filter="url(#wc)">`;
+  const lb = [W * .27, 58], rb = [W * .73, 76], xi = inset + bw;
+  // the satin tails weave in and out of the band: drawn once under it, then again over it clipped to the inside
+  let tails = '';
+  if (opt.tails !== false) {
+    const tl = Math.min(H * .6, 640);
+    const weave = (x0, y0, dir) => { const P = [[x0, y0]]; for (let k = 1; k <= 6; k++) { const y = y0 + tl * k / 6, inside = k % 2 === 1; P.push([inside ? (dir > 0 ? xi + 14 : W - xi - 14) : (dir > 0 ? 7 : W - 7), y + (R() - .5) * 20]); } return P; };
+    tails += ribbon([[lb[0] - 4, lb[1] + 6], [W * .2, lb[1] + 26], ...weave(xi + 12, 150, 1)], 16, { period: 420, phase: .6 });
+    tails += ribbon([[rb[0] + 4, rb[1] + 6], [W * .8, rb[1] + 26], ...weave(W - xi - 12, 170, -1)], 16, { period: 420, phase: 2 });
+  }
+  let back = `<defs><clipPath id="${cid}"><path d="${ring}" clip-rule="evenodd"/></clipPath><clipPath id="${icid}"><path d="${B.inner}"/></clipPath></defs><g filter="url(#wc)">`;
+  back += tails;
   // the band: a pale sage wash that pools darker towards both edges, then a fine olive line on each edge
-  back += `<path d="${ring}" fill-rule="evenodd" fill="#C4C893"/>`;
-  back += `<g clip-path="url(#${cid})" fill="none"><path d="${B.outer}" stroke="#9BA366" stroke-width="12" opacity=".5"/><path d="${B.inner}" stroke="#9BA366" stroke-width="9" opacity=".4"/>
-    <path d="${B.outer}" stroke="#78834A" stroke-width="4" opacity=".4"/><path d="${B.inner}" stroke="#78834A" stroke-width="3" opacity=".35"/></g>`;
-  back += `<path d="${B.outer}" fill="none" stroke="#5A652F" stroke-width="1.1" opacity=".8"/><path d="${B.inner}" fill="none" stroke="#5A652F" stroke-width="1" opacity=".75"/>`;
+  back += `<path d="${ring}" fill-rule="evenodd" fill="#BEC38C"/>`;
+  back += `<g clip-path="url(#${cid})" fill="none"><path d="${B.outer}" stroke="#97A063" stroke-width="13" opacity=".5"/><path d="${B.inner}" stroke="#97A063" stroke-width="10" opacity=".4"/>
+    <path d="${B.outer}" stroke="#737F46" stroke-width="4" opacity=".4"/><path d="${B.inner}" stroke="#737F46" stroke-width="3" opacity=".35"/></g>`;
+  back += `<path d="${B.outer}" fill="none" stroke="#5A652F" stroke-width="1.3" opacity=".8"/><path d="${B.inner}" fill="none" stroke="#5A652F" stroke-width="1.1" opacity=".75"/>`;
   // a vine along the band with small leaves and little cream flowers
   const M = B.mid;
   back += `<path d="M${M.map(q => `${f1(q[0])},${f1(q[1])}`).join('L')}Z" fill="none" stroke="#687439" stroke-width=".9" opacity=".7"/>`;
@@ -555,35 +571,30 @@ function frameArt(W, H, seed, opt = {}) {
   M.forEach(q => {
     if (q[4] >= nextLeaf) {
       const a = Math.atan2(q[3], q[2]) * 180 / Math.PI;
-      back += use(R() < .5 ? 'leaf' : 'leafL', q[0], q[1], .24 + R() * .07, a + 90 + flip * 50 + (R() - .5) * 18);
-      flip = -flip; nextLeaf = q[4] + 11 + R() * 5;
+      back += use(R() < .5 ? 'leaf' : 'leafL', q[0], q[1], .26 + R() * .08, a + 90 + flip * 50 + (R() - .5) * 18);
+      flip = -flip; nextLeaf = q[4] + 12 + R() * 6;
     }
-    if (q[4] >= nextFlower) { back += use('fCream', q[0] + (R() - .5) * 5, q[1] + (R() - .5) * 5, .8 + R() * .2, R() * 72); nextFlower = q[4] + 38 + R() * 20; }
+    if (q[4] >= nextFlower) { back += use('fCream', q[0] + (R() - .5) * 6, q[1] + (R() - .5) * 6, .82 + R() * .2, R() * 72); nextFlower = q[4] + 44 + R() * 26; }
   });
-  // satin tails from the bows, down the inside of the frame for a while (the flowers lie over them)
-  const lb = [W * .27, 56], rb = [W * .73, 74], xi = inset + bw;
-  if (opt.tails !== false) {
-    const tl = Math.min(H * .55, 520);
-    back += ribbon([[lb[0] - 4, lb[1] + 6], [W * .2, lb[1] + 28], [xi + 14, 150], [xi + 20, 150 + tl * .35], [xi + 10, 150 + tl * .7], [xi + 16, 150 + tl]], 16, { phase: .6 });
-    back += ribbon([[rb[0] + 4, rb[1] + 6], [W * .8, rb[1] + 28], [W - xi - 14, 180], [W - xi - 20, 180 + tl * .35], [W - xi - 10, 180 + tl * .7], [W - xi - 16, 180 + tl]], 16, { phase: 2 });
-  }
-  // climbing stems with flowers down both sides, spaced evenly whatever the height
+  back += `<g clip-path="url(#${icid})">${tails}</g>`;
+  // stems with flowers down both sides, with room between them as on the card
   const xl = inset + bw / 2, xr = W - inset - bw / 2;
-  const cycle = [['fBurg', 10, .82], ['bud', 8, 1], ['fPink', 12, .56], ['fCream', 4, .95], ['fBurg', 12, .76], ['fCream', 6, .9], ['fPink', 10, .5], ['bud', 10, .95]];
+  const cycle = [['fBurg', 12, .86], ['bud', 8, 1], ['fPink', 12, .58], ['fCream', 4, 1], ['fBurg', 12, .78], ['leaf', 6, 1], ['fPink', 10, .52], ['bud', 10, .95]];
   for (const side of ['L', 'R']) {
     const bx = side === 'L' ? xl : xr, dir = side === 'L' ? 1 : -1;
     const stem = [[bx, inset + 36]];
     for (let y = 100; y < H - 60; y += 70) stem.push([bx + dir * (7 + Math.sin(y / 60 + seed) * 6), y]);
     stem.push([bx, H - inset - 36]);
     back += `<path d="M${spline(stem, 8).map(p => `${f1(p[0])},${f1(p[1])}`).join('L')}" fill="none" stroke="#7E8540" stroke-width="2" opacity=".85"/>`;
-    const gap = 118; let i = side === 'L' ? 0 : 4;
-    for (let y = 130 + (side === 'L' ? 0 : 59); y < H - 110; y += gap, i++) {
+    const gap = 150; let i = side === 'L' ? 0 : 4;
+    for (let y = 140 + (side === 'L' ? 0 : 75); y < H - 110; y += gap, i++) {
       const [id, dx, sc] = cycle[i % cycle.length], x = bx + dir * dx;
       if (id === 'fBurg' || id === 'fPink') {
         const n = id === 'fBurg' ? 6 : 4;
-        for (let k = 0; k < n; k++) back += use(k % 2 ? 'leafL' : 'leaf', x, y, (id === 'fBurg' ? .72 : .56) + R() * .26, k * (360 / n) + R() * 30);
+        for (let k = 0; k < n; k++) back += use(k % 2 ? 'leafL' : 'leaf', x, y, (id === 'fBurg' ? .78 : .6) + R() * .28, k * (360 / n) + R() * 30);
         back += use(id, x, y, sc, R() * 60);
-      } else if (id === 'bud') back += use('leaf', x, y + 4, .46, dir * 60) + use('bud', x, y, sc, dir * 25 + (R() - .5) * 20);
+      } else if (id === 'bud') back += use('leaf', x, y + 4, .5, dir * 60) + use('bud', x, y, sc, dir * 25 + (R() - .5) * 20);
+      else if (id === 'leaf') back += use('leaf', x, y, .7, dir * 50) + use('leafL', x, y + 10, .6, dir * 95);
       else back += use(id, x, y, sc, R() * 72);
     }
   }
@@ -592,7 +603,7 @@ function frameArt(W, H, seed, opt = {}) {
   let front = '';
   if (opt.swag !== false) front += ribbon([lb, [W * .38, lb[1] - 14], [W * .5, lb[1] - 8], [W * .62, rb[1] - 16], rb], 15, { period: 300, phase: .3, taper: false });
   if (opt.bottom !== false) front += ribbon([[W * .09, H - 58], [W * .28, H - 30], [W * .5, H - 38], [W * .72, H - 28], [W * .91, H - 62]], 17, { period: 320, phase: .9, taper: false });
-  front += use('bow', lb[0], lb[1], .78, -7) + use('bow', rb[0], rb[1], .72, 8);
+  front += use('bow', lb[0], lb[1], .8, -7) + use('bow', rb[0], rb[1], .74, 8);
   return [back, `<g filter="url(#wc)">${front}</g>`];
 }
 
