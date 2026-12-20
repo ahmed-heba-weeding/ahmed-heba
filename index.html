@@ -244,14 +244,13 @@ form .btn{align-self:center;margin-top:.5cqw}
         <div class="blk in">
           <div class="script">Once upon a time…</div>
           <div class="screen">
-            <video id="v" src="video/story.mp4" playsinline preload="auto"></video>
+            <video id="v" src="video/story.mp4" playsinline muted preload="auto"></video>
             <img class="first" id="first" alt="" aria-hidden="true">
           </div>
           <div class="big names">Ahmed &amp; Heba</div>
           <p class="caps sm when">Thursday · 14 January 2027</p>
           <div class="controls">
             <button id="again" type="button" hidden>Watch again</button>
-            <button id="snd" type="button" hidden>Sound on</button>
             <button id="mus" type="button">Pause music</button>
           </div>
         </div>
@@ -414,7 +413,7 @@ document.fonts && document.fonts.ready.then(fitSheet);
 /* ═════════ envelope → the card ═════════ */
 const intro = $('#intro'), v = $('#v'), body = document.body, mini = $('#mini'), music = $('#music');
 /* the soundtrack: full under the card, lowered while the film's own sound plays */
-const MUSIC = { full: .85, underFilm: .18 };
+const MUSIC = { full: .85, underFilm: .85 };
 let musicOn = false;
 function fadeMusic(to, ms = 1200) {
   const from = music.volume, t0 = performance.now();
@@ -444,12 +443,11 @@ function startFilm() {
   if (filmStarted) return; filmStarted = true;
   v.currentTime = 0;
   const go = v.play();
-  if (go && go.catch) go.catch(() => { v.muted = true; v.play().catch(() => {}); $('#snd').hidden = false; });
+  if (go && go.catch) go.catch(() => {});
   setTimeout(() => { $('#first').style.opacity = 0; }, 150);
 }
 v.addEventListener('ended', () => { $('#again').hidden = false; });
 $('#again').addEventListener('click', () => { v.currentTime = 0; v.play(); $('#again').hidden = true; });
-$('#snd').addEventListener('click', () => { v.muted = false; v.play(); $('#snd').hidden = true; });
 
 function finish() {
   if (finished) return; finished = true;
@@ -470,7 +468,7 @@ function finish() {
 function openInvite() {
   if (opened) return; opened = true;
   startMusic();
-  v.muted = false;
+  v.muted = true;
   const p = v.play();
   if (p && p.then) p.then(() => { if (!filmStarted) { v.pause(); v.currentTime = 0; } }).catch(() => {});
   intro.classList.add('s1');
